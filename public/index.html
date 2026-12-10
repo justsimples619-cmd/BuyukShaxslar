@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buyuk Shaxslar — Jahon Ensiklopediyasi</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            midnight: {
+              950: '#070b14',
+              900: '#0d1322',
+              800: '#151e32',
+              700: '#1e2942',
+            },
+            ivory: {
+              50: '#faf8f5',
+              100: '#f3efe8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.5);
+    }
+
+    /* Karta hover effekti */
+    .person-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .person-card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Rasm yuklanayotgandagi shimmer effekti */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton-shimmer {
+      background: linear-gradient(90deg, rgba(148,163,184,0.12) 25%, rgba(148,163,184,0.28) 50%, rgba(148,163,184,0.12) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite linear;
+    }
+
+    /* Modal animatsiyasi */
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-animate {
+      animation: modalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Toast animatsiyasi */
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-animate {
+      animation: toastSlide 0.25s ease-out forwards;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-ivory-50 text-slate-900 dark:bg-midnight-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-700 dark:selection:text-amber-300">
+
+  <!-- ==================== STICKY GLASSMORPHISM HEADER ==================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-ivory-50/85 dark:bg-midnight-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="font-serif font-bold text-lg sm:text-xl tracking-tight block">Buyuk Shaxslar</span>
+          <span class="text-[11px] uppercase tracking-widest text-slate-500 dark:text-slate-400 font-semibold hidden sm:block">Jahon Ensiklopediyasi</span>
+        </div>
+      </a>
+
+      <!-- Desktop Header Search -->
+      <div class="hidden lg:block flex-1 max-w-md mx-4">
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+          <input id="headerSearchInput" type="text" placeholder="Tezkor qidiruv..."
+            class="w-full pl-10 pr-4 py-2 rounded-xl text-sm bg-white/90 dark:bg-midnight-900/90 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500/50 transition-all" />
+        </div>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Firebase RTDB Live Status Badge -->
+        <button id="fbStatusBtn" type="button" title="Firebase Realtime Database holati"
+          class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-midnight-800/90 hover:border-amber-500/50 transition-colors">
+          <span id="fbStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="fbStatusText" class="hidden sm:inline">Ulanmoqda...</span>
+          <span class="sm:hidden">RTDB</span>
+        </button>
+
+        <!-- Add New Person CTA -->
+        <button id="openAddModalBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 shadow-md shadow-amber-500/20 active:scale-95 transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+          </svg>
+          <span class="hidden sm:inline">Shaxs qo'shish</span>
+          <span class="sm:hidden">Qo'shish</span>
+        </button>
+
+        <!-- Dark / Light Mode Toggle -->
+        <button id="themeToggleBtn" type="button" aria-label="Mavzuni o'zgartirish"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-midnight-800 text-slate-600 dark:text-amber-400 hover:bg-slate-100 dark:hover:bg-midnight-700 transition-colors">
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative overflow-hidden pt-10 pb-8 sm:pt-14 sm:pb-12">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[720px] h-[340px] rounded-full bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-indigo-500/15 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-400 text-xs font-semibold mb-4">
+        <span>✨</span>
+        <span>Tarix, fan, san'at, biznes va sport daholari</span>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+        Dunyoning eng <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500">buyuk shaxslari</span>
+      </h1>
+
+      <p class="mt-3.5 max-w-2xl mx-auto text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+        Insoniyat taraqqiyotiga beqiyos hissa qo'shgan mashhur insonlarning tarjimai holi, portretlari, yutuqlari va hikmatli so'zlari — jonli Firebase bazasi bilan.
+      </p>
+
+      <!-- Main Search Bar -->
+      <div class="mt-7 max-w-2xl mx-auto">
+        <div class="relative group">
+          <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 group-focus-within:text-amber-500 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+          </div>
+          <input id="searchInput" type="text" placeholder="Ism, yutuq, davlat yoki soha bo'yicha qidiring... (masalan: Xorazmiy, Nobel, Futbol)"
+            class="w-full pl-12 pr-12 py-3.5 sm:py-4 rounded-2xl bg-white dark:bg-midnight-900 border border-slate-200 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-black/30 text-sm sm:text-base text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500/60 focus:border-amber-500 transition-all" />
+          <button id="clearSearchBtn" type="button" class="hidden absolute inset-y-0 right-0 pr-4 items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Statistics Strip -->
+      <div class="mt-7 grid grid-cols-3 gap-3 sm:gap-5 max-w-xl mx-auto">
+        <div class="rounded-2xl bg-white/90 dark:bg-midnight-900/80 border border-slate-200/80 dark:border-slate-800/80 p-3.5 sm:p-4 backdrop-blur-sm">
+          <div id="statTotalPeople" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">15</div>
+          <div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">Jami shaxslar</div>
+        </div>
+        <div class="rounded-2xl bg-white/90 dark:bg-midnight-900/80 border border-slate-200/80 dark:border-slate-800/80 p-3.5 sm:p-4 backdrop-blur-sm">
+          <div id="statTotalLikes" class="text-xl sm:text-2xl font-extrabold text-amber-500">0</div>
+          <div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">Jami yoqtirishlar</div>
+        </div>
+        <div class="rounded-2xl bg-white/90 dark:bg-midnight-900/80 border border-slate-200/80 dark:border-slate-800/80 p-3.5 sm:p-4 backdrop-blur-sm">
+          <div id="statTotalComments" class="text-xl sm:text-2xl font-extrabold text-emerald-500">0</div>
+          <div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">Jami fikrlar</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FILTERS & SORT BAR ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+      <!-- Category Pills -->
+      <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+        <button data-cat="Barchasi" class="cat-pill active shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-900 text-white dark:bg-amber-500 dark:text-midnight-950 shadow-sm">
+          Barchasi
+        </button>
+        <button data-cat="Fan va texnologiya" class="cat-pill shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-midnight-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50">
+          🔬 Fan va texnologiya
+        </button>
+        <button data-cat="Tarix va davlatchilik" class="cat-pill shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-midnight-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50">
+          👑 Tarix
+        </button>
+        <button data-cat="San'at va adabiyot" class="cat-pill shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-midnight-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50">
+          🎨 San'at va adabiyot
+        </button>
+        <button data-cat="Biznes va innovatsiya" class="cat-pill shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-midnight-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50">
+          🚀 Biznes
+        </button>
+        <button data-cat="Sport" class="cat-pill shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-midnight-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50">
+          🏆 Sport
+        </button>
+      </div>
+
+      <!-- Sort Dropdown -->
+      <div class="flex items-center gap-2 shrink-0">
+        <label for="sortSelect" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Saralash:</label>
+        <select id="sortSelect"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-midnight-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500/50">
+          <option value="popular">Eng ko'p yoqtirilgan</option>
+          <option value="name">Alifbo bo'yicha (A–Z)</option>
+          <option value="newest">Yangi qo'shilgan</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Cards Grid -->
+    <div id="peopleGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Cards rendered dynamically -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-20 px-4">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-200/70 dark:bg-midnight-800 flex items-center justify-center text-3xl mb-4">🔍</div>
+      <h3 class="font-serif text-xl font-bold text-slate-900 dark:text-white">Hech qanday shaxs topilmadi</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">Qidiruv so'rovini o'zgartirib ko'ring yoki o'zingiz yangi mashhur shaxsni ensiklopediyaga qo'shing.</p>
+      <button id="resetFiltersBtn" type="button" class="mt-5 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-midnight-950 font-semibold text-sm transition-colors">
+        Filtrlarni tozalash
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-midnight-900/50 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-serif font-bold text-slate-800 dark:text-slate-200">Buyuk Shaxslar</span>
+        <span>•</span>
+        <span>Jahon Ensiklopediyasi</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span>Realtime Database:</span>
+        <code class="px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-midnight-800 text-amber-600 dark:text-amber-400 font-mono text-xs">qwerty-1dbdb</code>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== DETAIL MODAL ==================== -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+    <div class="modal-animate relative w-full max-w-4xl bg-white dark:bg-midnight-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <!-- Close Button -->
+      <button id="closeDetailModalBtn" type="button" aria-label="Yopish"
+        class="absolute top-4 right-4 z-20 p-2 rounded-full bg-black/40 hover:bg-black/60 text-white backdrop-blur-md transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Scrollable Modal Content -->
+      <div class="overflow-y-auto flex-1">
+        <!-- Top Hero Section with Framed Portrait -->
+        <div id="modalBanner" class="relative p-6 sm:p-8 text-white">
+          <div class="flex flex-col md:flex-row items-center md:items-end gap-6">
+            <!-- Large Framed Portrait -->
+            <div class="relative w-36 h-44 sm:w-44 sm:h-52 rounded-2xl overflow-hidden border-2 border-white/30 shadow-2xl shrink-0 bg-slate-900/40">
+              <div id="modalImgSkeleton" class="absolute inset-0 skeleton-shimmer"></div>
+              <img id="modalPortraitImg" src="" alt="" class="w-full h-full object-cover object-top hidden" />
+              <div id="modalPortraitFallback" class="hidden w-full h-full items-center justify-center font-serif text-4xl font-bold text-white/90"></div>
+            </div>
+
+            <!-- Person Title & Meta -->
+            <div class="text-center md:text-left flex-1">
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-2.5">
+                <span id="modalCategory" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm">Kategoriya</span>
+                <span id="modalYears" class="px-2.5 py-1 rounded-full text-xs font-medium bg-black/25">780–850</span>
+                <span id="modalCountry" class="text-xs font-medium text-white/90">O'zbekiston</span>
+              </div>
+              <h2 id="modalName" class="font-serif text-2xl sm:text-4xl font-bold leading-tight">Muhammad al-Xorazmiy</h2>
+              <p id="modalTagline" class="text-sm sm:text-base text-white/90 mt-1.5 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Biography -->
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-2">Tarjimai holi</h3>
+            <p id="modalBio" class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+          </div>
+
+          <!-- Achievements -->
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-3">Asosiy yutuqlari</h3>
+            <ul id="modalAchievements" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></ul>
+          </div>
+
+          <!-- Famous Quote -->
+          <blockquote class="relative p-5 rounded-2xl bg-amber-500/10 border-l-4 border-amber-500">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-1.5">Mashhur iqtibosi</div>
+            <p id="modalQuote" class="font-serif italic text-base sm:text-lg text-slate-800 dark:text-slate-100 leading-relaxed"></p>
+          </blockquote>
+
+          <!-- Fun Facts -->
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-3">Qiziqarli faktlar</h3>
+            <ul id="modalFacts" class="space-y-2"></ul>
+          </div>
+
+          <!-- Like Action Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+            <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Ushbu shaxs haqidagi ma'lumot sizga yoqdimi?</span>
+            <button id="modalLikeBtn" type="button"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm border transition-all active:scale-95">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" />
+              </svg>
+              <span id="modalLikeCount">0</span>
+              <span>Yoqtirish</span>
+            </button>
+          </div>
+
+          <!-- Real-Time Comments Section -->
+          <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+              <span>💬 Fikrlar</span>
+              <span id="modalCommentCount" class="px-2 py-0.5 rounded-full text-xs bg-slate-200 dark:bg-midnight-800 text-slate-600 dark:text-slate-300">0</span>
+            </h3>
+
+            <form id="commentForm" class="space-y-3 mb-5">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input id="commentAuthor" type="text" required maxlength="40" placeholder="Ismingiz"
+                  class="px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-midnight-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+                <input id="commentText" type="text" required maxlength="280" placeholder="Fikringizni yozing..."
+                  class="sm:col-span-2 px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-midnight-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+              </div>
+              <div class="flex justify-end">
+                <button type="submit"
+                  class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 dark:bg-amber-500 text-white dark:text-midnight-950 hover:opacity-90 active:scale-95 transition-all">
+                  Fikr qoldirish
+                </button>
+              </div>
+            </form>
+
+            <div id="modalCommentsList" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADD NEW PERSON MODAL (WITH PHOTO SUPPORT) ==================== -->
+  <div id="addModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+    <div class="modal-animate relative w-full max-w-xl bg-white dark:bg-midnight-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div class="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
+        <div>
+          <h2 class="font-serif text-xl font-bold text-slate-900 dark:text-white">Yangi shaxs qo'shish</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Ma'lumot va rasm Realtime Database'ga saqlanadi</p>
+        </div>
+        <button id="closeAddModalBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-midnight-800 text-slate-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="addPersonForm" class="p-6 space-y-4 overflow-y-auto">
+        <!-- Photo Input Section (URL or File Upload with Live Preview) -->
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-midnight-800/70 border border-slate-200 dark:border-slate-700/70">
+          <label class="block text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-3">Shaxs portreti</label>
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <!-- Live Preview Box -->
+            <div class="relative w-24 h-28 rounded-2xl overflow-hidden bg-slate-200 dark:bg-midnight-900 border border-slate-300 dark:border-slate-700 shrink-0 flex items-center justify-center">
+              <img id="newPhotoPreview" src="" alt="Oldindan ko'rish" class="hidden w-full h-full object-cover object-top" />
+              <div id="newPhotoPlaceholder" class="text-center p-2">
+                <span class="text-2xl block">🖼️</span>
+                <span class="text-[10px] text-slate-500 dark:text-slate-400">Rasm yo'q</span>
+              </div>
+            </div>
+
+            <!-- Two Photo Options -->
+            <div class="flex-1 w-full space-y-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">1. Rasm havolasi (URL)</label>
+                <input id="newImageUrl" type="url" placeholder="https://example.com/rasm.jpg"
+                  class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-midnight-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">2. Yoki qurilmadan rasm yuklash</label>
+                <input id="newImageFile" type="file" accept="image/*"
+                  class="w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-500/15 file:text-amber-600 dark:file:text-amber-400 hover:file:bg-amber-500/25 cursor-pointer" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">To'liq ismi *</label>
+            <input id="newName" type="text" required placeholder="Masalan: Abu Rayhon Beruniy"
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-midnight-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Yashagan yillari *</label>
+            <input id="newYears" type="text" required placeholder="Masalan: 973–1048"
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-midnight-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Yo'nalish *</label>
+            <select id="newCategory" required
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-midnight-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500/50">
+              <option value="Fan va texnologiya">Fan va texnologiya</option>
+              <option value="Tarix va davlatchilik">Tarix va davlatchilik</option>
+              <option value="San'at va adabiyot">San'at va adabiyot</option>
+              <option value="Biznes va innovatsiya">Biznes va innovatsiya</option>
+              <option value="Sport">Sport</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Mamlakati / Kelib chiqishi *</label>
+            <input id="newCountry" type="text" required placeholder="Masalan: Xorazm (O'zbekiston)"
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-midnight-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Qisqacha unvoni *</label>
+          <input id="newTagline" type="text" required placeholder="Masalan: Buyuk qomusiy olim va astronom"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-midnight-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Tarjimai holi *</label>
+          <textarea id="newBio" rows="3" required placeholder="Shaxs haqida batafsil ma'lumot..."
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-midnight-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500/50"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Asosiy yutug'i *</label>
+          <input id="newAchievement" type="text" required placeholder="Masalan: Yer radiusini yuqori aniqlikda hisoblagan"
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-midnight-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Mashhur iqtibosi</label>
+          <input id="newQuote" type="text" placeholder="Masalan: Ilm — eng buyuk boylikdir."
+            class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-midnight-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" id="cancelAddModalBtn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-midnight-800">
+            Bekor qilish
+          </button>
+          <button type="submit" id="submitAddPersonBtn"
+            class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 shadow-md shadow-amber-500/20">
+            Saqlash
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== FIREBASE RTDB STATUS & SETUP MODAL ==================== -->
+  <div id="fbInfoModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+    <div class="modal-animate relative w-full max-w-lg bg-white dark:bg-midnight-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden my-auto">
+      <div class="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">🔥</span>
+          <h2 class="font-serif text-lg font-bold text-slate-900 dark:text-white">Firebase Realtime Database</h2>
+        </div>
+        <button id="closeFbModalBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-midnight-800 text-slate-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4 text-sm">
+        <div class="space-y-2.5 p-4 rounded-2xl bg-slate-50 dark:bg-midnight-800/80 border border-slate-200 dark:border-slate-700/60">
+          <div class="flex flex-col gap-1">
+            <span class="text-xs text-slate-500 dark:text-slate-400">Realtime Database URL:</span>
+            <code class="font-mono text-xs font-semibold text-amber-600 dark:text-amber-400 break-all">https://qwerty-1dbdb-default-rtdb.firebaseio.com/</code>
+          </div>
+          <div class="flex justify-between items-center pt-1 border-t border-slate-200/70 dark:border-slate-700/60">
+            <span class="text-slate-500 dark:text-slate-400">Ulanish holati:</span>
+            <span id="fbRtdbState" class="font-semibold text-amber-500">Tekshirilmoqda...</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-slate-500 dark:text-slate-400">Baza yozuvlari soni:</span>
+            <span id="fbRecordCount" class="font-semibold text-slate-900 dark:text-white">15 ta</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-slate-500 dark:text-slate-400">Firebase Analytics:</span>
+            <span id="fbAnalyticsState" class="font-semibold text-emerald-500">Faol</span>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          Agar Realtime Database ruxsat xatosi (<strong>PERMISSION_DENIED</strong>) bersa, ilova avtomatik ravishda <strong>Lokal rejim</strong>da ishlaydi. Jonli bulutli sinxronizatsiya uchun Firebase Console &rarr; <strong>Realtime Database &rarr; Rules</strong> bo'limiga quyidagi JSON qoidalarni joylashtiring:
+        </p>
+
+        <div class="relative">
+          <pre id="rtdbRulesCode" class="p-3.5 rounded-xl bg-slate-900 text-emerald-300 font-mono text-xs overflow-x-auto leading-relaxed">{
+  "rules": {
+    "famous_people": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}</pre>
+          <button id="copyRulesBtn" type="button"
+            class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-semibold transition-colors">
+            Nusxalash
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== JAVASCRIPT & FIREBASE v11 RTDB ==================== -->
+  <script type="module">
+    // 1. Firebase v11 Modular SDK Imports
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
+    import {
+      getDatabase,
+      ref,
+      onValue,
+      set,
+      push,
+      runTransaction
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+
+    // 2. Exact Firebase Configuration with Realtime Database URL
+    const firebaseConfig = {
+      apiKey: "AIzaSyC6P4jfLMAF_6przlTitI8rkByDEXRIY9M",
+      authDomain: "qwerty-1dbdb.firebaseapp.com",
+      databaseURL: "https://qwerty-1dbdb-default-rtdb.firebaseio.com/",
+      projectId: "qwerty-1dbdb",
+      storageBucket: "qwerty-1dbdb.firebasestorage.app",
+      messagingSenderId: "897982041742",
+      appId: "1:897982041742:web:c8f0adc65ad3f5a77b03df",
+      measurementId: "G-KK08TT0KGZ"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    let analytics = null;
+    let db = null;
+    let rtdbOnline = false;
+
+    try {
+      analytics = getAnalytics(app);
+      document.getElementById("fbAnalyticsState").textContent = "Faol (G-KK08TT0KGZ)";
+      document.getElementById("fbAnalyticsState").className = "font-semibold text-emerald-500";
+    } catch (err) {
+      document.getElementById("fbAnalyticsState").textContent = "Cheklangan";
+      document.getElementById("fbAnalyticsState").className = "font-semibold text-amber-500";
+    }
+
+    try {
+      db = getDatabase(app);
+    } catch (err) {
+      console.warn("RTDB init xatosi:", err);
+    }
+
+    function safeLogEvent(eventName, params = {}) {
+      if (!analytics) return;
+      try {
+        logEvent(analytics, eventName, params);
+      } catch (e) {}
+    }
+
+    // 3. Category Styles
+    const CATEGORY_STYLES = {
+      "Fan va texnologiya": {
+        gradient: "from-sky-600 via-blue-700 to-indigo-900",
+        badge: "bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/25"
+      },
+      "Tarix va davlatchilik": {
+        gradient: "from-amber-600 via-orange-700 to-red-900",
+        badge: "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/25"
+      },
+      "San'at va adabiyot": {
+        gradient: "from-fuchsia-600 via-purple-700 to-violet-900",
+        badge: "bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/25"
+      },
+      "Biznes va innovatsiya": {
+        gradient: "from-cyan-600 via-teal-700 to-slate-900",
+        badge: "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/25"
+      },
+      "Sport": {
+        gradient: "from-emerald-600 via-green-700 to-teal-900",
+        badge: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/25"
+      }
+    };
+
+    // 4. 15 Richly Detailed Default Famous People (Uzbek)
+    const DEFAULT_PEOPLE = [
+      {
+        id: "al-xorazmiy",
+        name: "Muhammad al-Xorazmiy",
+        wikiTitle: "Al-Khwarizmi",
+        years: "780–850",
+        country: "Xorazm (O'zbekiston)",
+        category: "Fan va texnologiya",
+        tagline: "Algebra asoschisi, algoritm tushunchasining otasi",
+        bio: "Muhammad ibn Muso al-Xorazmiy — buyuk o'rta osiyolik matematik, astronom va geograf. Bag'doddagi mashhur 'Bayt ul-hikma'da faoliyat yuritib, 'Al-jabr val-muqobala' asari orqali algebrani mustaqil fan sifatida yaratdi. Zamonaviy kompyuter fanining yuragi bo'lgan 'algoritm' so'zi aynan uning nomidan kelib chiqqan.",
+        achievements: [
+          "Algebra faniga asos solgan ('Al-jabr' asari)",
+          "O'nlik sanoq tizimi va nol raqamini keng ommalashtirgan",
+          "Geografiya bo'yicha 'Kitob surat al-arz' asarini yozgan",
+          "Aniq astronomik jadvallar (Zij) tuzgan"
+        ],
+        quote: "Men bu kitobni insonlar kundalik hayotida, meros taqsimotida va savdoda doimo duch keladigan eng zarur hisob-kitoblarni osonlashtirish uchun yozdim.",
+        facts: [
+          "Oydagi kraterlardan biri va 13498-raqamli asteroid Al-Xorazmiy sharafiga nomlangan.",
+          "Uning 'Al-jabr' asari XII asrda lotin tiliga tarjima qilinib, Yevropada asrlar davomida darslik bo'lgan."
+        ],
+        likes: 428,
+        createdAt: 1700000001,
+        comments: {
+          c1: { author: "Azizbek", text: "Zamonaviy dasturlashning tamal toshini qo'ygan buyuk bobokalonimiz!", timestamp: Date.now() - 86400000 * 2 }
+        }
+      },
+      {
+        id: "ibn-sino",
+        name: "Abu Ali ibn Sino",
+        wikiTitle: "Avicenna",
+        years: "980–1037",
+        country: "Buxoro (O'zbekiston)",
+        category: "Fan va texnologiya",
+        tagline: "Tibbiyot sultoni, 'Tib qonunlari' muallifi",
+        bio: "Abu Ali ibn Sino (Yevropada Avitsenna) — jahon ilm-fani tarixidagi eng buyuk tabib, faylasuf va qomusiy olim. Uning besh jildlik 'Tib qonunlari' asari Yevropa universitetlarida qariyb 600 yil davomida asosiy tibbiyot darsligi sifatida o'qitilgan.",
+        achievements: [
+          "5 jildlik mashhur 'Tib qonunlari' asarini yaratgan",
+          "Yuqumli kasalliklar va karantin tushunchasini ilmiy asoslagan",
+          "450 dan ortiq ilmiy va falsafiy asarlar yozgan",
+          "Klinik sinovlar va farmakologiya qoidalarini ishlab chiqqan"
+        ],
+        quote: "Kasallikni davolashdan ko'ra uning oldini olish afzalroqdir.",
+        facts: [
+          "Ibn Sino 10 yoshida Qur'oni karimni to'liq yod olgan, 18 yoshida esa Buxoroning eng mashhur tabibiga aylangan.",
+          "Uning sharafiga Oyda krater va dunyoning ko'plab tibbiyot muassasalari nomlangan."
+        ],
+        likes: 412,
+        createdAt: 1700000002,
+        comments: {
+          c1: { author: "Madina", text: "Tibbiyot talabalari uchun haqiqiy ilhom manbai.", timestamp: Date.now() - 86400000 * 3 }
+        }
+      },
+      {
+        id: "amir-temur",
+        name: "Amir Temur",
+        wikiTitle: "Timur",
+        years: "1336–1405",
+        country: "Kesh (O'zbekiston)",
+        category: "Tarix va davlatchilik",
+        tagline: "Buyuk sarkarda va Temuriylar saltanati asoschisi",
+        bio: "Sohibqiron Amir Temur — o'rta asrlarning eng qudratli davlat arbobi, yengilmas sarkarda va Temuriylar renessansi asoschisi. U markazlashgan buyuk saltanat barpo etib, Samarqandni dunyoning eng go'zal va obod poytaxtiga aylantirdi.",
+        achievements: [
+          "Quvvatli markazlashgan Temuriylar saltanatini barpo etgan",
+          "Samarqandda ilm-fan, me'morchilik va hunarmandchilikni yuksaltirgan",
+          "Davlat boshqaruvi bo'yicha 'Temur tuzuklari'ni yaratgan",
+          "Buyuk Ipak yo'lida xavfsiz savdo-sotiqni tiklagan"
+        ],
+        quote: "Kuch — adolatdadir!",
+        facts: [
+          "Amir Temur shaxmat o'yinining ashaddiy muxlisi bo'lib, 11x10 katakli 'Temur shaxmati'ni o'ynagan.",
+          "U biror marta ham jangda mag'lubiyatga uchramagan kam sonli buyuk sarkardalardan biridir."
+        ],
+        likes: 456,
+        createdAt: 1700000003,
+        comments: {
+          c1: { author: "Jasur", text: "Buyuk sarkarda va adolatli davlat arbobi!", timestamp: Date.now() - 86400000 }
+        }
+      },
+      {
+        id: "mirzo-ulugbek",
+        name: "Mirzo Ulug'bek",
+        wikiTitle: "Ulugh_Beg",
+        years: "1394–1449",
+        country: "Samarqand (O'zbekiston)",
+        category: "Fan va texnologiya",
+        tagline: "Buyuk astronom, 'Ziji jadidi Ko'ragoniy' muallifi",
+        bio: "Muhammad Tarag'ay (Mirzo Ulug'bek) — Amir Temurning nabirasi, Movarounnahr hukmdori va jahon astronomiya fanining buyuk darg'asi. U Samarqandda o'z davrining eng mukammal rasadxonasini qurdirgan va 1018 ta yulduzning koordinatalarini hayratlanarli aniqlikda hisoblab chiqqan.",
+        achievements: [
+          "Samarqandda mashhur Ulug'bek rasadxonasini bunyod etgan",
+          "1018 ta yulduz katalogini o'z ichiga olgan 'Ziji Ko'ragoniy'ni yaratgan",
+          "Samarqand, Buxoro va G'ijduvonda madrasalar qurdirgan",
+          "Yulduz yili davomiyligini atigi 58 soniya xato bilan aniqlagan"
+        ],
+        quote: "Ilm olish har bir musulmon erkak va ayol uchun farzdir.",
+        facts: [
+          "Ulug'bekning yulduz yili hisob-kitobi zamonaviy kompyuterlar natijasidan bir daqiqadan ham kam farq qiladi.",
+          "U Samarqand madrasasida shaxsan o'zi talabalarga matematika va astronomiyadan dars bergan."
+        ],
+        likes: 374,
+        createdAt: 1700000004,
+        comments: {}
+      },
+      {
+        id: "alisher-navoiy",
+        name: "Alisher Navoiy",
+        wikiTitle: "Ali-Shir_Nava%27i",
+        years: "1441–1501",
+        country: "Hirot (O'zbek adabiyoti)",
+        category: "San'at va adabiyot",
+        tagline: "O'zbek adabiy tilining asoschisi, so'z mulkining sultoni",
+        bio: "Nizomiddin Mir Alisher Navoiy — o'zbek mumtoz adabiyotining asoschisi, buyuk shoir, mutafakkir va davlat arbobi. U turkiy (o'zbek) tilining boyligi va go'zalligini butun dunyoga isbotlab, besh dostondan iborat mashhur 'Xamsa' asarini yaratdi.",
+        achievements: [
+          "Turkiy tilda birinchi mukammal 'Xamsa'ni yaratgan",
+          "O'zbek adabiy tilining ilmiy va badiiy asoslarini mustahkamlagan",
+          "'Xazoyin ul-maoniy' va 'Muhokamat ul-lug'atayn' asarlarini yozgan",
+          "300 dan ortiq xayriya inshootlari qurilishiga homiylik qilgan"
+        ],
+        quote: "Odam ersang, demagil odami, oniki yo'q xalq g'amidin g'ami.",
+        facts: [
+          "Alisher Navoiy asarlarida 26 mingdan ortiq noyob so'z ishlatgan.",
+          "Merkuriy sayyorasidagi katta kraterlardan biri Navoiy sharafiga nomlangan."
+        ],
+        likes: 438,
+        createdAt: 1700000005,
+        comments: {
+          c1: { author: "Dilnoza", text: "So'z mulkining sultoni! Har bir bayti hikmatga to'la.", timestamp: Date.now() - 86400000 * 4 }
+        }
+      },
+      {
+        id: "albert-eynshteyn",
+        name: "Albert Eynshteyn",
+        wikiTitle: "Albert_Einstein",
+        years: "1879–1955",
+        country: "Germaniya / AQSh",
+        category: "Fan va texnologiya",
+        tagline: "Nisbiylik nazariyasi muallifi, Nobel mukofoti sovrindori",
+        bio: "Albert Eynshteyn — XX asrning eng mashhur nazariy fizigi, zamonaviy fizikaning ustunlaridan biri bo'lgan nisbiylik nazariyasini yaratgan olim. Uning E=mc² formulasi massa va energiya o'rtasidagi uzviy bog'liqlikni ko'rsatib berdi.",
+        achievements: [
+          "Maxsus va umumiy nisbiylik nazariyasini yaratgan",
+          "1921-yil Fizika bo'yicha Nobel mukofoti sovrindori",
+          "Fotoelektrik effekt hodisasini ilmiy tushuntirib bergan",
+          "Kvant mexanikasi rivojiga ulkan hissa qo'shgan"
+        ],
+        quote: "Tasavvur bilimdan muhimroqdir. Bilim cheklangan, tasavvur esa butun dunyoni qamrab oladi.",
+        facts: [
+          "Eynshteyn skripka chalishni juda yaxshi ko'rgan va murakkab ilmiy muammolar ustida o'ylayotganda musiqa chalgan.",
+          "Kimyoviy elementlar davriy jadvalidagi 99-element (Eynshteyniy) uning sharafiga nomlangan."
+        ],
+        likes: 389,
+        createdAt: 1700000006,
+        comments: {}
+      },
+      {
+        id: "nikola-tesla",
+        name: "Nikola Tesla",
+        wikiTitle: "Nikola_Tesla",
+        years: "1856–1943",
+        country: "Serbiya / AQSh",
+        category: "Fan va texnologiya",
+        tagline: "O'zgaruvchan tok va elektr muhandisligi dahosi",
+        bio: "Nikola Tesla — zamonaviy elektr ta'minoti tizimining asoschisi, buyuk ixtirochi va muhandis. U o'zgaruvchan tok (AC) dvigateli va transformatorlarini ixtiro qilib, elektr energiyasini uzoq masofalarga uzatish imkonini yaratdi.",
+        achievements: [
+          "O'zgaruvchan tok (AC) tizimi va induksion dvigatel ixtirochisi",
+          "Tesla g'altagi (yuqori kuchlanishli transformator) muallifi",
+          "Simsiz energiya uzatish va radio bo'yicha tajribalar o'tkazgan",
+          "300 ga yaqin ilmiy ixtirolar muallifi"
+        ],
+        quote: "Agar koinot sirlarini bilmoqchi bo'lsangiz, energiya, chastota va tebranish nuqtayi nazaridan fikrlang.",
+        facts: [
+          "Tesla fotografik xotiraga ega bo'lib, murakkab qurilmalarni avval o'z xayolida sinovdan o'tkazgan.",
+          "Magnit induksiyasining xalqaro o'lchov birligi — Tesla (T) uning sharafiga qo'yilgan."
+        ],
+        likes: 365,
+        createdAt: 1700000007,
+        comments: {}
+      },
+      {
+        id: "leonardo-da-vinchi",
+        name: "Leonardo da Vinchi",
+        wikiTitle: "Leonardo_da_Vinci",
+        years: "1452–1519",
+        country: "Italiya",
+        category: "San'at va adabiyot",
+        tagline: "Uyg'onish davri dahosi, 'Mona Liza' muallifi",
+        bio: "Leonardo da Vinchi — Uyg'onish (Renessans) davrining eng yorqin universal dahosi: rassom, haykaltarosh, me'mor, anatomist va muhandis. Uning 'Mona Liza' va 'So'nggi kechki ovqat' asarlari jahon tasviriy san'atining eng mashhur durdonalaridir.",
+        achievements: [
+          "'Mona Liza' va 'So'nggi kechki ovqat' shoh asarlarini chizgan",
+          "Inson anatomiyasini chuqur o'rganib, aniq chizmalar yaratgan",
+          "Vertolyot, parashyut va suv osti kemasi g'oyalarini chizgan",
+          "Rassomchilikda 'sfumato' texnikasini mukammallashtirgan"
+        ],
+        quote: "Soddalik — eng oliy mukammallikdir.",
+        facts: [
+          "Leonardo da Vinchi chapaqay bo'lgan va o'z kundaliklarini ko'zguda o'qiladigan (teskari) yozuvda yozgan.",
+          "U bir qo'li bilan yozib, bir vaqtning o'zida ikkinchi qo'li bilan rasm chiza olgan."
+        ],
+        likes: 352,
+        createdAt: 1700000008,
+        comments: {}
+      },
+      {
+        id: "mariya-kyuri",
+        name: "Mariya Kyuri",
+        wikiTitle: "Marie_Curie",
+        years: "1867–1934",
+        country: "Polsha / Fransiya",
+        category: "Fan va texnologiya",
+        tagline: "Ikki karra Nobel mukofoti sohibasi, radioaktivlik kashfiyotchisi",
+        bio: "Mariya Sklodovskaya-Kyuri — tarixda Nobel mukofotini olgan birinchi ayol va ikki xil ilmiy sohada (fizika va kimyo) ushbu mukofotga sazovor bo'lgan yagona olim. U poloniy va radiy elementlarini kashf etgan.",
+        achievements: [
+          "Fizika (1903) va Kimyo (1911) bo'yicha Nobel mukofotlari sohibasi",
+          "Poloniy va radiy kimyoviy elementlarini kashf etgan",
+          "'Radioaktivlik' atamasini fanga kiritgan",
+          "Birinchi jahon urushida ko'chma rentgen mashinalarini yaratgan"
+        ],
+        quote: "Hayotda hech narsadan qo'rqish kerak emas, faqat uni tushunish lozim.",
+        facts: [
+          "Mariya Kyurining laboratoriya daftarlari hozirgacha radioaktiv bo'lib, maxsus qo'rg'oshin qutilarda saqlanadi.",
+          "Uning qizi Iren Jolio-Kyuri ham keyinchalik kimyo bo'yicha Nobel mukofotini qo'lga kiritgan."
+        ],
+        likes: 294,
+        createdAt: 1700000009,
+        comments: {}
+      },
+      {
+        id: "isaak-nyuton",
+        name: "Isaak Nyuton",
+        wikiTitle: "Isaac_Newton",
+        years: "1643–1727",
+        country: "Angliya",
+        category: "Fan va texnologiya",
+        tagline: "Butun olam tortishish qonuni va klassik mexanika asoschisi",
+        bio: "Ser Isaak Nyuton — buyuk ingliz fizigi, matematigi va astronomi. Uning 'Tabiiy falsafaning matematik asoslari' asari klassik mexanikaning poydevorini qo'ydi. U harakatning uch qonunini va butun olam tortishish qonunini kashf etgan.",
+        achievements: [
+          "Butun olam tortishish qonunini kashf etgan",
+          "Klassik mexanikaning 3 ta asosiy qonunini yaratgan",
+          "Differensial va integral hisob (matematikaning yangi bo'limi) asoschisi",
+          "Birinchi ko'zguli teleskopni ixtiro qilgan"
+        ],
+        quote: "Agar men boshqalardan uzoqroqni ko'ra olgan bo'lsam, bu buyuklarning yelkasida turganim uchundir.",
+        facts: [
+          "Nyuton 1665-yildagi vabo karantini paytida qishloqda o'tirib, o'zining eng muhim kashfiyotlarini qilgan.",
+          "Kuchning xalqaro o'lchov birligi — Nyuton (N) uning sharafiga nomlangan."
+        ],
+        likes: 334,
+        createdAt: 1700000010,
+        comments: {}
+      },
+      {
+        id: "stiv-jobs",
+        name: "Stiv Jobs",
+        wikiTitle: "Steve_Jobs",
+        years: "1955–2011",
+        country: "AQSh",
+        category: "Biznes va innovatsiya",
+        tagline: "Apple hammuassisi, zamonaviy texnologiya inqilobchisi",
+        bio: "Stiv Jobs — Apple kompaniyasi hammuassisi, Pixar studiyasi rahbari va texnologiya dizayni dahosi. Macintosh, iPod, iPhone va iPad kabi mahsulotlar orqali butun dunyoda raqamli texnologiyalar madaniyatini o'zgartirdi.",
+        achievements: [
+          "Apple kompaniyasiga asos solgan va uni dunyo yetakchisiga aylantirgan",
+          "iPhone orqali zamonaviy smartfonlar davrini boshlab bergan",
+          "Pixar animatsiya studiyasini muvaffaqiyatga olib chiqqan",
+          "Minimalistik dizayn va foydalanuvchi tajribasi standartlarini yaratgan"
+        ],
+        quote: "Buyuk ish qilishning yagona yo'li — qilayotgan ishingizni sevishdir.",
+        facts: [
+          "Stiv Jobs har kuni vaqtini tejash uchun deyarli bir xil qora sviter va jinsi kiygan.",
+          "U Apple kompaniyasidan 1985-yilda ketib, 1997-yilda qaytgan va uni tarixdagi eng qimmat kompaniyaga aylantirgan."
+        ],
+        likes: 341,
+        createdAt: 1700000011,
+        comments: {}
+      },
+      {
+        id: "ilon-mask",
+        name: "Ilon Mask",
+        wikiTitle: "Elon_Musk",
+        years: "1971–hozir",
+        country: "JAR / AQSh",
+        category: "Biznes va innovatsiya",
+        tagline: "SpaceX va Tesla rahbari, kosmik va elektr transport novatori",
+        bio: "Ilon Mask — zamonaviy muhandis, tadbirkor va investor. SpaceX orqali qayta foydalaniladigan raketalarni yaratib, kosmik parvozlar narxini keskin kamaytirdi. Tesla bilan esa elektromobillar inqilobini boshlab berdi.",
+        achievements: [
+          "SpaceX orqali qayta qo'nadigan Falcon 9 raketalarini yaratgan",
+          "Tesla kompaniyasini dunyodagi yetakchi elektromobil brendiga aylantirgan",
+          "Starlink global sun'iy yo'ldosh internet tizimini ishga tushirgan",
+          "Neuralink va xAI kabi innovatsion loyihalarga asos solgan"
+        ],
+        quote: "Biror narsa yetarlicha muhim bo'lsa, imkoniyatlar sizning foydangizga bo'lmasa ham uni amalga oshiring.",
+        facts: [
+          "Ilon Mask 12 yoshida o'zining birinchi video o'yinini ('Blastar') dasturlab, uni 500 dollarga sotgan.",
+          "Uning asosiy maqsadlaridan biri — insoniyatni ko'p sayyorali sivilizatsiyaga aylantirish."
+        ],
+        likes: 318,
+        createdAt: 1700000012,
+        comments: {}
+      },
+      {
+        id: "krishtianu-ronaldu",
+        name: "Krishtianu Ronaldu",
+        wikiTitle: "Cristiano_Ronaldo",
+        years: "1985–hozir",
+        country: "Portugaliya",
+        category: "Sport",
+        tagline: "Jahon futboli afsonasi, 5 karra 'Oltin to'p' sohibi",
+        bio: "Krishtianu Ronaldu — zamonaviy futbol tarixidagi eng samarador to'purar va mehnatsevarlik timsoli. U 'Manchester Yunayted', 'Real Madrid' va 'Yuventus' klublarida ulkan yutuqlarga erishgan, Portugaliya bilan esa Yevro-2016 chempioni bo'lgan.",
+        achievements: [
+          "5 karra 'Oltin to'p' va 5 karra Chempionlar Ligasi g'olibi",
+          "Rasmiy o'yinlarda 900 dan ortiq gol urgan tarixdagi ilk futbolchi",
+          "Portugaliya bilan Yevro-2016 va Millatlar Ligasi chempioni",
+          "UEFA Chempionlar Ligasi tarixidagi eng yaxshi to'purar"
+        ],
+        quote: "Iste'dod mehnatsiz hech narsaga arzimaydi.",
+        facts: [
+          "Ronaldu sakrash balandligi bo'yicha NBA basketbolchilarining o'rtacha ko'rsatkichidan ham yuqori natija qayd etgan.",
+          "Uning tug'ilgan shahri Madeyrada Ronaldu nomi bilan atalgan xalqaro aeroport mavjud."
+        ],
+        likes: 492,
+        createdAt: 1700000013,
+        comments: {
+          c1: { author: "Bekzod", text: "Intizom va mehnatsevarlikning eng zo'r namunasi!", timestamp: Date.now() - 86400000 }
+        }
+      },
+      {
+        id: "lionel-messi",
+        name: "Lionel Messi",
+        wikiTitle: "Lionel_Messi",
+        years: "1987–hozir",
+        country: "Argentina",
+        category: "Sport",
+        tagline: "Jahon chempioni, 8 karra 'Oltin to'p' sohibi",
+        bio: "Lionel Messi — futbol tarixidagi eng buyuk o'yinchilardan biri deb e'tirof etiladigan argentinalik hujumchi. U 'Barselona' safida misli ko'rilmagan rekordlar o'rnatdi va 2022-yilda Argentina terma jamoasini Jahon chempionligiga olib chiqdi.",
+        achievements: [
+          "Rekord darajadagi 8 karra 'Oltin to'p' mukofoti sohibi",
+          "2022-yilgi Jahon chempioni va turnirning eng yaxshi futbolchisi",
+          "2 karra Amerika Kubogi (Copa America) g'olibi",
+          "Futbol tarixida eng ko'p sovrin yutgan o'yinchi"
+        ],
+        quote: "Orzularingizga erishish uchun kurashishingiz, qurbonlik qilishingiz va tinimsiz ishlashingiz kerak.",
+        facts: [
+          "Messining 'Barselona' bilan ilk shartnomasi 13 yoshida restorandagi qog'oz salfetkaga yozib imzolangan.",
+          "U bir kalendar yilida 91 ta gol urib, Ginnes rekordlar kitobiga kirgan."
+        ],
+        likes: 510,
+        createdAt: 1700000014,
+        comments: {
+          c1: { author: "Otabek", text: "Haqiqiy futbol dahosi! 2022-yilgi Jahon chempionati unutilmas bo'ldi.", timestamp: Date.now() - 3600000 * 5 }
+        }
+      },
+      {
+        id: "muhammad-ali",
+        name: "Muhammad Ali",
+        wikiTitle: "Muhammad_Ali",
+        years: "1942–2016",
+        country: "AQSh",
+        category: "Sport",
+        tagline: "Boks qiroli, 3 karra og'ir vaznda jahon chempioni",
+        bio: "Muhammad Ali (Kassius Kley) — XX asrning eng buyuk sportchisi va boks afsonasi. U o'zining chaqqon harakatlari, noyob jang uslubi hamda inson huquqlari va tinchlik yo'lidagi jasoratli pozitsiyasi bilan butun dunyo mehrini qozongan.",
+        achievements: [
+          "Og'ir vazn toifasida 3 karra mutlaq jahon chempioni",
+          "1960-yil Rim Olimpiya o'yinlari oltin medali sohibi",
+          "'Asr sportchisi' unvoniga sazovor bo'lgan",
+          "Tinchlik va inson huquqlari himoyachisi sifatida e'tirof etilgan"
+        ],
+        quote: "Kapalakdek uch, aridek chaq!",
+        facts: [
+          "Muhammad Ali 1996-yilgi Atlanta Olimpiya o'yinlari mash'alasini yoqib, butun dunyoni hayajonga solgan.",
+          "Professional ringda 61 ta jang o'tkazib, 56 tasida (37 tasi nokaut bilan) g'alaba qozongan."
+        ],
+        likes: 398,
+        createdAt: 1700000015,
+        comments: {}
+      }
+    ];
+
+    // 5. State & LocalStorage Keys
+    const LOCAL_PEOPLE_KEY = "buyuk_shaxslar_rtdb_fallback_v2";
+    const LIKED_KEY = "buyuk_shaxslar_liked_v2";
+    const WIKI_IMG_CACHE_KEY = "buyuk_shaxslar_wiki_imgs_v1";
+
+    let peopleMap = new Map(DEFAULT_PEOPLE.map(p => [p.id, normalizePerson(p)]));
+    let likedIds = new Set(JSON.parse(localStorage.getItem(LIKED_KEY) || "[]"));
+    let wikiImageCache = JSON.parse(localStorage.getItem(WIKI_IMG_CACHE_KEY) || "{}");
+
+    let activeCategory = "Barchasi";
+    let searchQuery = "";
+    let sortBy = "popular";
+    let currentModalPersonId = null;
+    let uploadedBase64Image = "";
+
+    // Load cached local people initially for instant render
+    try {
+      const savedLocal = JSON.parse(localStorage.getItem(LOCAL_PEOPLE_KEY) || "null");
+      if (savedLocal && typeof savedLocal === "object") {
+        Object.entries(savedLocal).forEach(([id, p]) => {
+          if (p && p.name) peopleMap.set(id, normalizePerson({ id, ...p }));
+        });
+      }
+    } catch (e) {}
+
+    function normalizePerson(p) {
+      return {
+        id: p.id,
+        name: p.name || "Noma'lum",
+        wikiTitle: p.wikiTitle || "",
+        imageUrl: p.imageUrl || "",
+        years: p.years || "",
+        country: p.country || "",
+        category: p.category || "Fan va texnologiya",
+        tagline: p.tagline || "",
+        bio: p.bio || "",
+        achievements: Array.isArray(p.achievements) ? p.achievements : [],
+        quote: p.quote || "",
+        facts: Array.isArray(p.facts) ? p.facts : (p.fact ? [p.fact] : []),
+        likes: typeof p.likes === "number" ? p.likes : 0,
+        createdAt: p.createdAt || Date.now(),
+        comments: p.comments || {}
+      };
+    }
+
+    function saveLocalBackup() {
+      try {
+        const obj = {};
+        peopleMap.forEach((v, k) => { obj[k] = v; });
+        localStorage.setItem(LOCAL_PEOPLE_KEY, JSON.stringify(obj));
+      } catch (e) {}
+    }
+
+    function getCommentsArray(person) {
+      if (!person.comments) return [];
+      if (Array.isArray(person.comments)) return person.comments;
+      return Object.values(person.comments).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+    }
+
+    function getMonogram(name) {
+      const parts = String(name || "?").trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function formatTimeAgo(ts) {
+      if (!ts) return "Hozirgina";
+      const diff = Math.floor((Date.now() - ts) / 1000);
+      if (diff < 60) return "Hozirgina";
+      if (diff < 3600) return `${Math.floor(diff / 60)} daqiqa oldin`;
+      if (diff < 86400) return `${Math.floor(diff / 3600)} soat oldin`;
+      return `${Math.floor(diff / 86400)} kun oldin`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // 6. Reliable Wikipedia REST API Portrait Loader + Cache
+    function getBestPortraitUrl(person) {
+      if (person.imageUrl && person.imageUrl.trim()) return person.imageUrl.trim();
+      if (person.wikiTitle && wikiImageCache[person.wikiTitle]) return wikiImageCache[person.wikiTitle];
+      return "";
+    }
+
+    async function fetchWikiPortrait(wikiTitle) {
+      if (!wikiTitle || wikiImageCache[wikiTitle]) return wikiImageCache[wikiTitle] || "";
+      try {
+        const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${wikiTitle}`);
+        if (!res.ok) return "";
+        const data = await res.json();
+        let src = (data.thumbnail && data.thumbnail.source) || (data.originalimage && data.originalimage.source) || "";
+        // Upgrade small Wikimedia thumbnails cleanly to 500px for crisp portraits
+        if (src && src.includes("/thumb/") && /\/\d+px-/.test(src)) {
+          src = src.replace(/\/\d+px-/, "/500px-");
+        }
+        if (src) {
+          wikiImageCache[wikiTitle] = src;
+          try {
+            localStorage.setItem(WIKI_IMG_CACHE_KEY, JSON.stringify(wikiImageCache));
+          } catch (e) {}
+        }
+        return src;
+      } catch (err) {
+        return "";
+      }
+    }
+
+    async function loadAllMissingPortraits() {
+      const tasks = [];
+      peopleMap.forEach((person) => {
+        if (!person.imageUrl && person.wikiTitle && !wikiImageCache[person.wikiTitle]) {
+          tasks.push(
+            fetchWikiPortrait(person.wikiTitle).then((url) => {
+              if (url) {
+                updatePortraitInDOM(person.id, url);
+                if (currentModalPersonId === person.id) {
+                  setModalPortrait(person, url);
+                }
+              }
+            })
+          );
+        }
+      });
+      if (tasks.length > 0) {
+        await Promise.allSettled(tasks);
+      }
+    }
+
+    function updatePortraitInDOM(personId, url) {
+      const img = document.querySelector(`img[data-portrait-id="${personId}"]`);
+      const skel = document.querySelector(`[data-skel-id="${personId}"]`);
+      if (img && url) {
+        img.src = url;
+        img.onload = () => {
+          img.classList.remove("hidden");
+          if (skel) skel.classList.add("hidden");
+        };
+      }
+    }
+
+    // 7. Firebase Realtime Database Connection (`famous_people` node)
+    function updateRtdbStatus(online) {
+      rtdbOnline = online;
+      const dot = document.getElementById("fbStatusDot");
+      const text = document.getElementById("fbStatusText");
+      const modalState = document.getElementById("fbRtdbState");
+
+      if (online) {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+        text.textContent = "RTDB: Ulangan";
+        modalState.textContent = "Ulangan (Jonli sinxronizatsiya)";
+        modalState.className = "font-semibold text-emerald-500";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-amber-400";
+        text.textContent = "Lokal rejim";
+        modalState.textContent = "Lokal rejim (Rules tekshiring)";
+        modalState.className = "font-semibold text-amber-500";
+      }
+      document.getElementById("fbRecordCount").textContent = `${peopleMap.size} ta`;
+    }
+
+    function connectRealtimeDatabase() {
+      if (!db) {
+        updateRtdbStatus(false);
+        return;
+      }
+
+      const peopleRef = ref(db, "famous_people");
+
+      onValue(
+        peopleRef,
+        async (snapshot) => {
+          updateRtdbStatus(true);
+          const val = snapshot.val();
+
+          if (!val || Object.keys(val).length === 0) {
+            // Auto-seed 15 default famous people into RTDB
+            const seedObj = {};
+            DEFAULT_PEOPLE.forEach((p) => {
+              seedObj[p.id] = p;
+            });
+            try {
+              await set(peopleRef, seedObj);
+              showToast("15 ta buyuk shaxs Realtime Database'ga yuklandi!", "success");
+            } catch (err) {
+              updateRtdbStatus(false);
+            }
+            return;
+          }
+
+          // Sync live data into peopleMap
+          const newMap = new Map();
+          Object.entries(val).forEach(([key, item]) => {
+            if (item && item.name) {
+              newMap.set(key, normalizePerson({ ...item, id: key }));
+            }
+          });
+          peopleMap = newMap;
+          saveLocalBackup();
+          document.getElementById("fbRecordCount").textContent = `${peopleMap.size} ta`;
+          renderAll();
+          loadAllMissingPortraits();
+
+          // Live update open detail modal if needed
+          if (currentModalPersonId && peopleMap.has(currentModalPersonId)) {
+            const openPerson = peopleMap.get(currentModalPersonId);
+            updateModalLikeButton(openPerson);
+            renderModalComments(openPerson);
+          }
+        },
+        (error) => {
+          console.info("RTDB lokal rejimda ishlamoqda:", error.code || error.message);
+          updateRtdbStatus(false);
+        }
+      );
+    }
+
+    // 8. Toast Helper
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      const colors = {
+        success: "bg-emerald-600 text-white border-emerald-500",
+        warning: "bg-amber-500 text-midnight-950 border-amber-400",
+        info: "bg-slate-900 dark:bg-midnight-800 text-white border-slate-700"
+      };
+      toast.className = `toast-animate pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${type === "success" ? "✅" : type === "warning" ? "ℹ️" : "✨"}</span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.25s ease";
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
+    // 9. Rendering Functions
+    function getFilteredPeople() {
+      const q = searchQuery.trim().toLowerCase();
+      let list = Array.from(peopleMap.values()).filter((p) => {
+        const matchCat = activeCategory === "Barchasi" || p.category === activeCategory;
+        if (!matchCat) return false;
+        if (!q) return true;
+        const haystack = [
+          p.name, p.country, p.category, p.tagline, p.bio,
+          ...(p.achievements || [])
+        ].join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
+
+      if (sortBy === "popular") {
+        list.sort((a, b) => (b.likes || 0) - (a.likes || 0));
+      } else if (sortBy === "name") {
+        list.sort((a, b) => a.name.localeCompare(b.name, "uz"));
+      } else if (sortBy === "newest") {
+        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      }
+      return list;
+    }
+
+    function renderStats() {
+      const all = Array.from(peopleMap.values());
+      const totalLikes = all.reduce((sum, p) => sum + (p.likes || 0), 0);
+      const totalComments = all.reduce((sum, p) => sum + getCommentsArray(p).length, 0);
+
+      document.getElementById("statTotalPeople").textContent = all.length;
+      document.getElementById("statTotalLikes").textContent = totalLikes.toLocaleString("uz-UZ");
+      document.getElementById("statTotalComments").textContent = totalComments.toLocaleString("uz-UZ");
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("peopleGrid");
+      const emptyState = document.getElementById("emptyState");
+      const list = getFilteredPeople();
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      grid.innerHTML = list.map((person) => {
+        const style = CATEGORY_STYLES[person.category] || CATEGORY_STYLES["Fan va texnologiya"];
+        const isLiked = likedIds.has(person.id);
+        const commentCount = getCommentsArray(person).length;
+        const imgUrl = getBestPortraitUrl(person);
+        const monogram = getMonogram(person.name);
+
+        return `
+          <article class="person-card group bg-white dark:bg-midnight-900 border border-slate-200/90 dark:border-slate-800/90 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-slate-300/40 dark:hover:shadow-black/50 hover:border-amber-500/40 flex flex-col">
+            <!-- Tall Portrait Header -->
+            <div class="relative h-64 sm:h-72 bg-gradient-to-br ${style.gradient} overflow-hidden cursor-pointer" data-open-id="${person.id}">
+              <!-- Skeleton Shimmer -->
+              <div data-skel-id="${person.id}" class="${imgUrl ? "hidden" : ""} absolute inset-0 skeleton-shimmer"></div>
+
+              <!-- Real Portrait Image -->
+              <img
+                data-portrait-id="${person.id}"
+                src="${escapeHtml(imgUrl)}"
+                alt="${escapeHtml(person.name)}"
+                loading="lazy"
+                class="${imgUrl ? "" : "hidden"} w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                onload="this.classList.remove('hidden'); this.previousElementSibling.classList.add('hidden');"
+                onerror="this.classList.add('hidden'); this.previousElementSibling.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
+              />
+
+              <!-- Refined Monogram Fallback -->
+              <div class="hidden absolute inset-0 items-center justify-center bg-gradient-to-br ${style.gradient}">
+                <span class="font-serif text-5xl font-bold text-white/85 drop-shadow-md">${monogram}</span>
+              </div>
+
+              <!-- Bottom Gradient Overlay -->
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent pointer-events-none"></div>
+
+              <!-- Top Badges -->
+              <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/45 backdrop-blur-md text-white border border-white/15">
+                  ${escapeHtml(person.category)}
+                </span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/90 text-midnight-950 shadow-sm">
+                  ${escapeHtml(person.years)}
+                </span>
+              </div>
+
+              <!-- Name & Country over Bottom Overlay -->
+              <div class="absolute bottom-3.5 left-4 right-4 text-white">
+                <h3 class="font-serif text-xl sm:text-2xl font-bold leading-tight drop-shadow-sm group-hover:text-amber-300 transition-colors">
+                  ${escapeHtml(person.name)}
+                </h3>
+                <p class="text-xs text-slate-200/90 mt-0.5 flex items-center gap-1">
+                  <span>📍</span>
+                  <span>${escapeHtml(person.country)}</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-5 flex-1 flex flex-col">
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 line-clamp-2 flex-1 leading-relaxed">
+                ${escapeHtml(person.tagline)}
+              </p>
+
+              <!-- Card Footer -->
+              <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <!-- Like Button -->
+                  <button type="button" data-like-id="${person.id}"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all active:scale-95 ${
+                      isLiked
+                        ? "bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30"
+                        : "bg-slate-100 dark:bg-midnight-800 text-slate-600 dark:text-slate-300 hover:bg-rose-500/10 hover:text-rose-500"
+                    }">
+                    <svg class="w-4 h-4" fill="${isLiked ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                    </svg>
+                    <span>${person.likes || 0}</span>
+                  </button>
+
+                  <!-- Comment Count -->
+                  <button type="button" data-open-id="${person.id}"
+                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-midnight-800 text-slate-500 dark:text-slate-400 hover:text-amber-500 transition-colors">
+                    <span>💬</span>
+                    <span>${commentCount}</span>
+                  </button>
+                </div>
+
+                <button type="button" data-open-id="${person.id}"
+                  class="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-amber-600 dark:text-amber-400 hover:text-amber-500 transition-colors">
+                  <span>Batafsil ko'rish</span>
+                  <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      renderStats();
+      renderGrid();
+    }
+
+    // 10. Detail Modal Logic
+    function setModalPortrait(person, url) {
+      const img = document.getElementById("modalPortraitImg");
+      const skel = document.getElementById("modalImgSkeleton");
+      const fallback = document.getElementById("modalPortraitFallback");
+
+      fallback.textContent = getMonogram(person.name);
+      fallback.classList.add("hidden");
+      fallback.classList.remove("flex");
+
+      if (url) {
+        skel.classList.remove("hidden");
+        img.classList.add("hidden");
+        img.src = url;
+        img.alt = person.name;
+        img.onload = () => {
+          skel.classList.add("hidden");
+          img.classList.remove("hidden");
+        };
+        img.onerror = () => {
+          skel.classList.add("hidden");
+          img.classList.add("hidden");
+          fallback.classList.remove("hidden");
+          fallback.classList.add("flex");
+        };
+      } else {
+        skel.classList.add("hidden");
+        img.classList.add("hidden");
+        fallback.classList.remove("hidden");
+        fallback.classList.add("flex");
+      }
+    }
+
+    function openDetailModal(personId) {
+      const person = peopleMap.get(personId);
+      if (!person) return;
+      currentModalPersonId = person.id;
+
+      const style = CATEGORY_STYLES[person.category] || CATEGORY_STYLES["Fan va texnologiya"];
+      document.getElementById("modalBanner").className = `relative p-6 sm:p-8 text-white bg-gradient-to-br ${style.gradient}`;
+      document.getElementById("modalCategory").textContent = person.category;
+      document.getElementById("modalYears").textContent = person.years;
+      document.getElementById("modalCountry").textContent = `📍 ${person.country}`;
+      document.getElementById("modalName").textContent = person.name;
+      document.getElementById("modalTagline").textContent = person.tagline;
+      document.getElementById("modalBio").textContent = person.bio;
+      document.getElementById("modalQuote").textContent = `“${person.quote || "Ilm va mehnat insonni yuksaltiradi."}”`;
+
+      setModalPortrait(person, getBestPortraitUrl(person));
+
+      // Achievements
+      document.getElementById("modalAchievements").innerHTML = (person.achievements || []).map(item => `
+        <li class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-midnight-800/70 border border-slate-200/70 dark:border-slate-700/50 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+          <span class="text-emerald-500 font-bold mt-0.5">✓</span>
+          <span>${escapeHtml(item)}</span>
+        </li>
+      `).join("");
+
+      // Fun Facts
+      const facts = person.facts && person.facts.length > 0 ? person.facts : ["Ushbu buyuk shaxs jahon tarixida o'chmas iz qoldirgan."];
+      document.getElementById("modalFacts").innerHTML = facts.map(f => `
+        <li class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-midnight-800/70 border border-slate-200/70 dark:border-slate-700/50 flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+          <span class="shrink-0">💡</span>
+          <span>${escapeHtml(f)}</span>
+        </li>
+      `).join("");
+
+      updateModalLikeButton(person);
+      renderModalComments(person);
+
+      document.getElementById("detailModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+
+      safeLogEvent("view_person", { person_id: person.id, person_name: person.name, category: person.category });
+    }
+
+    function updateModalLikeButton(person) {
+      const btn = document.getElementById("modalLikeBtn");
+      const isLiked = likedIds.has(person.id);
+      document.getElementById("modalLikeCount").textContent = person.likes || 0;
+      btn.className = `inline-flex items-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm border transition-all active:scale-95 ${
+        isLiked
+          ? "bg-rose-500 text-white border-rose-500 shadow-md shadow-rose-500/20"
+          : "bg-slate-100 dark:bg-midnight-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-rose-500/50"
+      }`;
+    }
+
+    function renderModalComments(person) {
+      const comments = getCommentsArray(person);
+      document.getElementById("modalCommentCount").textContent = comments.length;
+      const list = document.getElementById("modalCommentsList");
+
+      if (comments.length === 0) {
+        list.innerHTML = `<p class="text-xs sm:text-sm text-slate-400 dark:text-slate-500 italic">Hozircha fikrlar yo'q. Birinchi bo'lib fikr qoldiring!</p>`;
+        return;
+      }
+
+      list.innerHTML = comments.map(c => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-midnight-800/70 border border-slate-200/70 dark:border-slate-700/50">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-bold text-slate-900 dark:text-white">${escapeHtml(c.author)}</span>
+            <span class="text-[11px] text-slate-400">${escapeHtml(formatTimeAgo(c.timestamp))}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(c.text)}</p>
+        </div>
+      `).join("");
+    }
+
+    function closeDetailModal() {
+      document.getElementById("detailModal").classList.add("hidden");
+      document.body.style.overflow = "";
+      currentModalPersonId = null;
+    }
+
+    // 11. Real-Time Like Toggle (`runTransaction`)
+    async function toggleLike(personId) {
+      const person = peopleMap.get(personId);
+      if (!person) return;
+
+      let delta = 1;
+      if (likedIds.has(personId)) {
+        likedIds.delete(personId);
+        delta = -1;
+      } else {
+        likedIds.add(personId);
+        delta = 1;
+      }
+
+      localStorage.setItem(LIKED_KEY, JSON.stringify(Array.from(likedIds)));
+      person.likes = Math.max(0, (person.likes || 0) + delta);
+      saveLocalBackup();
+      renderAll();
+      if (currentModalPersonId === personId) updateModalLikeButton(person);
+
+      safeLogEvent("like_person", { person_id: person.id, action: delta > 0 ? "like" : "unlike" });
+
+      if (db && rtdbOnline) {
+        try {
+          const likesRef = ref(db, `famous_people/${personId}/likes`);
+          await runTransaction(likesRef, (currentLikes) => {
+            return Math.max(0, (currentLikes || 0) + delta);
+          });
+        } catch (err) {
+          updateRtdbStatus(false);
+        }
+      }
+    }
+
+    // 12. Image Compression via Offscreen Canvas (max 400px, JPEG 0.75)
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 400;
+            let { width, height } = img;
+            if (width > height && width > maxDim) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else if (height > maxDim) {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", 0.75));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function updateNewPhotoPreview(src) {
+      const preview = document.getElementById("newPhotoPreview");
+      const placeholder = document.getElementById("newPhotoPlaceholder");
+      if (src) {
+        preview.src = src;
+        preview.classList.remove("hidden");
+        placeholder.classList.add("hidden");
+      } else {
+        preview.src = "";
+        preview.classList.add("hidden");
+        placeholder.classList.remove("hidden");
+      }
+    }
+
+    // 13. Event Listeners
+    document.getElementById("peopleGrid").addEventListener("click", (e) => {
+      const likeBtn = e.target.closest("[data-like-id]");
+      if (likeBtn) {
+        e.stopPropagation();
+        toggleLike(likeBtn.getAttribute("data-like-id"));
+        return;
+      }
+      const openEl = e.target.closest("[data-open-id]");
+      if (openEl) {
+        openDetailModal(openEl.getAttribute("data-open-id"));
+      }
+    });
+
+    document.getElementById("closeDetailModalBtn").addEventListener("click", closeDetailModal);
+    document.getElementById("detailModal").addEventListener("click", (e) => {
+      if (e.target.id === "detailModal") closeDetailModal();
+    });
+    document.getElementById("modalLikeBtn").addEventListener("click", () => {
+      if (currentModalPersonId) toggleLike(currentModalPersonId);
+    });
+
+    // Real-Time Comments (`push`)
+    document.getElementById("commentForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentModalPersonId) return;
+      const person = peopleMap.get(currentModalPersonId);
+      if (!person) return;
+
+      const authorInput = document.getElementById("commentAuthor");
+      const textInput = document.getElementById("commentText");
+      const author = authorInput.value.trim();
+      const text = textInput.value.trim();
+      if (!author || !text) return;
+
+      const commentObj = { author, text, timestamp: Date.now() };
+      authorInput.value = "";
+      textInput.value = "";
+
+      safeLogEvent("add_comment", { person_id: person.id });
+
+      if (db && rtdbOnline) {
+        try {
+          await push(ref(db, `famous_people/${person.id}/comments`), commentObj);
+          showToast("Fikringiz jonli bazaga qo'shildi!", "success");
+          return;
+        } catch (err) {
+          updateRtdbStatus(false);
+        }
+      }
+
+      // Local fallback
+      if (!person.comments || Array.isArray(person.comments)) person.comments = {};
+      person.comments[`local_${Date.now()}`] = commentObj;
+      saveLocalBackup();
+      renderModalComments(person);
+      renderStats();
+      showToast("Fikringiz lokal xotiraga saqlandi!", "warning");
+    });
+
+    // Sync Header Search & Main Search
+    const searchInput = document.getElementById("searchInput");
+    const headerSearchInput = document.getElementById("headerSearchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    let searchTimer = null;
+
+    function handleSearchChange(val) {
+      searchQuery = val;
+      if (searchInput.value !== val) searchInput.value = val;
+      if (headerSearchInput.value !== val) headerSearchInput.value = val;
+      clearSearchBtn.classList.toggle("hidden", !searchQuery);
+      clearSearchBtn.classList.toggle("flex", Boolean(searchQuery));
+      renderGrid();
+
+      clearTimeout(searchTimer);
+      if (searchQuery.trim().length > 2) {
+        searchTimer = setTimeout(() => {
+          safeLogEvent("search_person", { search_term: searchQuery.trim() });
+        }, 700);
+      }
+    }
+
+    searchInput.addEventListener("input", (e) => handleSearchChange(e.target.value));
+    headerSearchInput.addEventListener("input", (e) => handleSearchChange(e.target.value));
+    clearSearchBtn.addEventListener("click", () => {
+      handleSearchChange("");
+      searchInput.focus();
+    });
+
+    // Category Pills
+    document.getElementById("categoryPills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-pill");
+      if (!btn) return;
+      activeCategory = btn.getAttribute("data-cat");
+
+      document.querySelectorAll(".cat-pill").forEach((pill) => {
+        const isActive = pill === btn;
+        pill.className = isActive
+          ? "cat-pill active shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-900 text-white dark:bg-amber-500 dark:text-midnight-950 shadow-sm"
+          : "cat-pill shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-midnight-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50";
+      });
+
+      renderGrid();
+      safeLogEvent("filter_category", { category: activeCategory });
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      sortBy = e.target.value;
+      renderGrid();
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      handleSearchChange("");
+      document.querySelector('.cat-pill[data-cat="Barchasi"]').click();
+    });
+
+    // Add New Person Modal + Photo Handlers
+    const addModal = document.getElementById("addModal");
+    function openAddModal() {
+      addModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+    function closeAddModal() {
+      addModal.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("openAddModalBtn").addEventListener("click", openAddModal);
+    document.getElementById("closeAddModalBtn").addEventListener("click", closeAddModal);
+    document.getElementById("cancelAddModalBtn").addEventListener("click", closeAddModal);
+    addModal.addEventListener("click", (e) => {
+      if (e.target.id === "addModal") closeAddModal();
+    });
+
+    document.getElementById("newImageUrl").addEventListener("input", (e) => {
+      const url = e.target.value.trim();
+      if (url) {
+        uploadedBase64Image = "";
+        document.getElementById("newImageFile").value = "";
+        updateNewPhotoPreview(url);
+      } else if (!uploadedBase64Image) {
+        updateNewPhotoPreview("");
+      }
+    });
+
+    document.getElementById("newImageFile").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        uploadedBase64Image = await compressImageFile(file);
+        document.getElementById("newImageUrl").value = "";
+        updateNewPhotoPreview(uploadedBase64Image);
+        showToast("Rasm siqildi va yuklashga tayyor!", "info");
+      } catch (err) {
+        showToast("Rasmni o'qishda xatolik yuz berdi.", "warning");
+      }
+    });
+
+    document.getElementById("addPersonForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("newName").value.trim();
+      const years = document.getElementById("newYears").value.trim();
+      const category = document.getElementById("newCategory").value;
+      const country = document.getElementById("newCountry").value.trim();
+      const tagline = document.getElementById("newTagline").value.trim();
+      const bio = document.getElementById("newBio").value.trim();
+      const achievement = document.getElementById("newAchievement").value.trim();
+      const quote = document.getElementById("newQuote").value.trim() || "Buyuk maqsadlar buyuk mehnat talab qiladi.";
+      const imageUrl = uploadedBase64Image || document.getElementById("newImageUrl").value.trim();
+
+      const newPersonData = {
+        name,
+        years,
+        category,
+        country,
+        tagline,
+        bio,
+        imageUrl,
+        achievements: [achievement],
+        quote,
+        facts: ["Foydalanuvchilar tomonidan ensiklopediyaga qo'shilgan mashhur shaxs."],
+        likes: 1,
+        createdAt: Date.now(),
+        comments: {}
+      };
+
+      e.target.reset();
+      uploadedBase64Image = "";
+      updateNewPhotoPreview("");
+      closeAddModal();
+
+      safeLogEvent("add_person", { person_name: name, category });
+
+      if (db && rtdbOnline) {
+        try {
+          await push(ref(db, "famous_people"), newPersonData);
+          showToast(`${name} Realtime Database'ga qo'shildi!`, "success");
+          return;
+        } catch (err) {
+          updateRtdbStatus(false);
+        }
+      }
+
+      // Local fallback
+      const localId = `local_${Date.now().toString(36)}`;
+      peopleMap.set(localId, normalizePerson({ id: localId, ...newPersonData }));
+      saveLocalBackup();
+      renderAll();
+      showToast(`${name} lokal xotiraga qo'shildi (RTDB Rules tekshiring).`, "warning");
+    });
+
+    // Firebase RTDB Status Modal & Copy Rules
+    const fbInfoModal = document.getElementById("fbInfoModal");
+    document.getElementById("fbStatusBtn").addEventListener("click", () => {
+      fbInfoModal.classList.remove("hidden");
+    });
+    document.getElementById("closeFbModalBtn").addEventListener("click", () => {
+      fbInfoModal.classList.add("hidden");
+    });
+    fbInfoModal.addEventListener("click", (e) => {
+      if (e.target.id === "fbInfoModal") fbInfoModal.classList.add("hidden");
+    });
+
+    document.getElementById("copyRulesBtn").addEventListener("click", () => {
+      const text = document.getElementById("rtdbRulesCode").textContent;
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("RTDB qoidalari nusxalandi!", "success");
+      } catch (e) {
+        showToast("Nusxalashda xatolik yuz berdi.", "warning");
+      }
+      textarea.remove();
+    });
+
+    // Dark / Light Mode Toggle
+    const htmlEl = document.documentElement;
+    if (localStorage.getItem("buyuk_shaxslar_theme") === "light") {
+      htmlEl.classList.remove("dark");
+    } else {
+      htmlEl.classList.add("dark");
+    }
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      const isDark = htmlEl.classList.toggle("dark");
+      localStorage.setItem("buyuk_shaxslar_theme", isDark ? "dark" : "light");
+    });
+
+    // ESC closes modals
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeDetailModal();
+        closeAddModal();
+        fbInfoModal.classList.add("hidden");
+      }
+    });
+
+    // Initial Render, Portrait Fetching & Realtime Database Connection
+    renderAll();
+    loadAllMissingPortraits();
+    connectRealtimeDatabase();
+  </script>
+</body>
+</html>
