@@ -39,33 +39,17 @@
   </script>
 
   <style>
-    html {
-      scroll-behavior: smooth;
-    }
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(148, 163, 184, 0.3);
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(148, 163, 184, 0.5);
-    }
+    html { scroll-behavior: smooth; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
 
-    /* Karta hover effekti */
     .person-card {
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
     }
-    .person-card:hover {
-      transform: translateY(-6px);
-    }
+    .person-card:hover { transform: translateY(-6px); }
 
-    /* Rasm yuklanayotgandagi shimmer effekti */
     @keyframes shimmer {
       0% { background-position: -200% 0; }
       100% { background-position: 200% 0; }
@@ -76,31 +60,20 @@
       animation: shimmer 1.5s infinite linear;
     }
 
-    /* Modal animatsiyasi */
     @keyframes modalIn {
       from { opacity: 0; transform: scale(0.96) translateY(10px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
-    .modal-animate {
-      animation: modalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    .modal-animate { animation: modalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
-    /* Toast animatsiyasi */
     @keyframes toastSlide {
       from { opacity: 0; transform: translateY(16px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .toast-animate {
-      animation: toastSlide 0.25s ease-out forwards;
-    }
+    .toast-animate { animation: toastSlide 0.25s ease-out forwards; }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="bg-ivory-50 text-slate-900 dark:bg-midnight-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-700 dark:selection:text-amber-300">
@@ -134,12 +107,12 @@
 
       <!-- Right Controls -->
       <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Firebase RTDB Live Status Badge -->
-        <button id="fbStatusBtn" type="button" title="Firebase Realtime Database holati"
+        <!-- Cloudflare D1 Status Badge -->
+        <button id="dbStatusBtn" type="button" title="Cloudflare D1 ma'lumotlar bazasi holati"
           class="flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-midnight-800/90 hover:border-amber-500/50 transition-colors">
-          <span id="fbStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-          <span id="fbStatusText" class="hidden sm:inline">Ulanmoqda...</span>
-          <span class="sm:hidden">RTDB</span>
+          <span id="dbStatusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="dbStatusText" class="hidden sm:inline">Ulanmoqda...</span>
+          <span class="sm:hidden">D1</span>
         </button>
 
         <!-- Add New Person CTA -->
@@ -183,7 +156,7 @@
       </h1>
 
       <p class="mt-3.5 max-w-2xl mx-auto text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-        Insoniyat taraqqiyotiga beqiyos hissa qo'shgan mashhur insonlarning tarjimai holi, portretlari, yutuqlari va hikmatli so'zlari — jonli Firebase bazasi bilan.
+        Insoniyat taraqqiyotiga beqiyos hissa qo'shgan mashhur insonlarning tarjimai holi, portretlari, yutuqlari va hikmatli so'zlari — Cloudflare D1 ma'lumotlar bazasi bilan.
       </p>
 
       <!-- Main Search Bar -->
@@ -260,9 +233,7 @@
     </div>
 
     <!-- Cards Grid -->
-    <div id="peopleGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Cards rendered dynamically -->
-    </div>
+    <div id="peopleGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
     <!-- Empty State -->
     <div id="emptyState" class="hidden text-center py-20 px-4">
@@ -284,8 +255,8 @@
         <span>Jahon Ensiklopediyasi</span>
       </div>
       <div class="flex items-center gap-2">
-        <span>Realtime Database:</span>
-        <code class="px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-midnight-800 text-amber-600 dark:text-amber-400 font-mono text-xs">qwerty-1dbdb</code>
+        <span>Cloudflare D1 SQLite:</span>
+        <code class="px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-midnight-800 text-amber-600 dark:text-amber-400 font-mono text-xs">buyukshaxslar</code>
       </div>
     </div>
   </footer>
@@ -293,7 +264,6 @@
   <!-- ==================== DETAIL MODAL ==================== -->
   <div id="detailModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
     <div class="modal-animate relative w-full max-w-4xl bg-white dark:bg-midnight-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
-      <!-- Close Button -->
       <button id="closeDetailModalBtn" type="button" aria-label="Yopish"
         class="absolute top-4 right-4 z-20 p-2 rounded-full bg-black/40 hover:bg-black/60 text-white backdrop-blur-md transition-colors">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -301,58 +271,48 @@
         </svg>
       </button>
 
-      <!-- Scrollable Modal Content -->
       <div class="overflow-y-auto flex-1">
-        <!-- Top Hero Section with Framed Portrait -->
         <div id="modalBanner" class="relative p-6 sm:p-8 text-white">
           <div class="flex flex-col md:flex-row items-center md:items-end gap-6">
-            <!-- Large Framed Portrait -->
             <div class="relative w-36 h-44 sm:w-44 sm:h-52 rounded-2xl overflow-hidden border-2 border-white/30 shadow-2xl shrink-0 bg-slate-900/40">
               <div id="modalImgSkeleton" class="absolute inset-0 skeleton-shimmer"></div>
               <img id="modalPortraitImg" src="" alt="" class="w-full h-full object-cover object-top hidden" />
               <div id="modalPortraitFallback" class="hidden w-full h-full items-center justify-center font-serif text-4xl font-bold text-white/90"></div>
             </div>
 
-            <!-- Person Title & Meta -->
             <div class="text-center md:text-left flex-1">
               <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-2.5">
                 <span id="modalCategory" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm">Kategoriya</span>
                 <span id="modalYears" class="px-2.5 py-1 rounded-full text-xs font-medium bg-black/25">780–850</span>
                 <span id="modalCountry" class="text-xs font-medium text-white/90">O'zbekiston</span>
               </div>
-              <h2 id="modalName" class="font-serif text-2xl sm:text-4xl font-bold leading-tight">Muhammad al-Xorazmiy</h2>
+              <h2 id="modalName" class="font-serif text-2xl sm:text-4xl font-bold leading-tight"></h2>
               <p id="modalTagline" class="text-sm sm:text-base text-white/90 mt-1.5 leading-relaxed"></p>
             </div>
           </div>
         </div>
 
-        <!-- Modal Body -->
         <div class="p-6 sm:p-8 space-y-6">
-          <!-- Biography -->
           <div>
             <h3 class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-2">Tarjimai holi</h3>
             <p id="modalBio" class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed"></p>
           </div>
 
-          <!-- Achievements -->
           <div>
             <h3 class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-3">Asosiy yutuqlari</h3>
             <ul id="modalAchievements" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></ul>
           </div>
 
-          <!-- Famous Quote -->
           <blockquote class="relative p-5 rounded-2xl bg-amber-500/10 border-l-4 border-amber-500">
             <div class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-1.5">Mashhur iqtibosi</div>
             <p id="modalQuote" class="font-serif italic text-base sm:text-lg text-slate-800 dark:text-slate-100 leading-relaxed"></p>
           </blockquote>
 
-          <!-- Fun Facts -->
           <div>
             <h3 class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-3">Qiziqarli faktlar</h3>
             <ul id="modalFacts" class="space-y-2"></ul>
           </div>
 
-          <!-- Like Action Bar -->
           <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
             <span class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Ushbu shaxs haqidagi ma'lumot sizga yoqdimi?</span>
             <button id="modalLikeBtn" type="button"
@@ -365,7 +325,7 @@
             </button>
           </div>
 
-          <!-- Real-Time Comments Section -->
+          <!-- Comments Section -->
           <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
             <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
               <span>💬 Fikrlar</span>
@@ -394,13 +354,13 @@
     </div>
   </div>
 
-  <!-- ==================== ADD NEW PERSON MODAL (WITH PHOTO SUPPORT) ==================== -->
+  <!-- ==================== ADD NEW PERSON MODAL ==================== -->
   <div id="addModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
     <div class="modal-animate relative w-full max-w-xl bg-white dark:bg-midnight-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
       <div class="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
         <div>
           <h2 class="font-serif text-xl font-bold text-slate-900 dark:text-white">Yangi shaxs qo'shish</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Ma'lumot va rasm Realtime Database'ga saqlanadi</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Ma'lumot va rasm Cloudflare D1 bazasiga saqlanadi</p>
         </div>
         <button id="closeAddModalBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-midnight-800 text-slate-500">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -410,11 +370,9 @@
       </div>
 
       <form id="addPersonForm" class="p-6 space-y-4 overflow-y-auto">
-        <!-- Photo Input Section (URL or File Upload with Live Preview) -->
         <div class="p-4 rounded-2xl bg-slate-50 dark:bg-midnight-800/70 border border-slate-200 dark:border-slate-700/70">
           <label class="block text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-3">Shaxs portreti</label>
           <div class="flex flex-col sm:flex-row items-center gap-4">
-            <!-- Live Preview Box -->
             <div class="relative w-24 h-28 rounded-2xl overflow-hidden bg-slate-200 dark:bg-midnight-900 border border-slate-300 dark:border-slate-700 shrink-0 flex items-center justify-center">
               <img id="newPhotoPreview" src="" alt="Oldindan ko'rish" class="hidden w-full h-full object-cover object-top" />
               <div id="newPhotoPlaceholder" class="text-center p-2">
@@ -423,7 +381,6 @@
               </div>
             </div>
 
-            <!-- Two Photo Options -->
             <div class="flex-1 w-full space-y-2.5">
               <div>
                 <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">1. Rasm havolasi (URL)</label>
@@ -508,15 +465,15 @@
     </div>
   </div>
 
-  <!-- ==================== FIREBASE RTDB STATUS & SETUP MODAL ==================== -->
-  <div id="fbInfoModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
-    <div class="modal-animate relative w-full max-w-lg bg-white dark:bg-midnight-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden my-auto">
+  <!-- ==================== CLOUDFLARE D1 STATUS MODAL ==================== -->
+  <div id="dbInfoModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+    <div class="modal-animate relative w-full max-w-md bg-white dark:bg-midnight-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden my-auto">
       <div class="px-6 py-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <span class="text-xl">🔥</span>
-          <h2 class="font-serif text-lg font-bold text-slate-900 dark:text-white">Firebase Realtime Database</h2>
+          <span class="text-xl">🗄️</span>
+          <h2 class="font-serif text-lg font-bold text-slate-900 dark:text-white">Cloudflare D1 Database</h2>
         </div>
-        <button id="closeFbModalBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-midnight-800 text-slate-500">
+        <button id="closeDbModalBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-midnight-800 text-slate-500">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -525,42 +482,28 @@
 
       <div class="p-6 space-y-4 text-sm">
         <div class="space-y-2.5 p-4 rounded-2xl bg-slate-50 dark:bg-midnight-800/80 border border-slate-200 dark:border-slate-700/60">
-          <div class="flex flex-col gap-1">
-            <span class="text-xs text-slate-500 dark:text-slate-400">Realtime Database URL:</span>
-            <code class="font-mono text-xs font-semibold text-amber-600 dark:text-amber-400 break-all">https://qwerty-1dbdb-default-rtdb.firebaseio.com/</code>
+          <div class="flex justify-between items-center">
+            <span class="text-slate-500 dark:text-slate-400">Baza nomi:</span>
+            <code class="font-mono text-xs font-semibold text-amber-600 dark:text-amber-400">buyukshaxslar</code>
           </div>
           <div class="flex justify-between items-center pt-1 border-t border-slate-200/70 dark:border-slate-700/60">
             <span class="text-slate-500 dark:text-slate-400">Ulanish holati:</span>
-            <span id="fbRtdbState" class="font-semibold text-amber-500">Tekshirilmoqda...</span>
+            <span id="dbModalState" class="font-semibold text-amber-500">Tekshirilmoqda...</span>
           </div>
           <div class="flex justify-between items-center">
             <span class="text-slate-500 dark:text-slate-400">Baza yozuvlari soni:</span>
-            <span id="fbRecordCount" class="font-semibold text-slate-900 dark:text-white">15 ta</span>
+            <span id="dbRecordCount" class="font-semibold text-slate-900 dark:text-white">15 ta</span>
           </div>
           <div class="flex justify-between items-center">
-            <span class="text-slate-500 dark:text-slate-400">Firebase Analytics:</span>
-            <span id="fbAnalyticsState" class="font-semibold text-emerald-500">Faol</span>
+            <span class="text-slate-500 dark:text-slate-400">API manzili:</span>
+            <code class="font-mono text-xs text-slate-600 dark:text-slate-300">/api/people</code>
           </div>
         </div>
 
-        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-          Agar Realtime Database ruxsat xatosi (<strong>PERMISSION_DENIED</strong>) bersa, ilova avtomatik ravishda <strong>Lokal rejim</strong>da ishlaydi. Jonli bulutli sinxronizatsiya uchun Firebase Console &rarr; <strong>Realtime Database &rarr; Rules</strong> bo'limiga quyidagi JSON qoidalarni joylashtiring:
-        </p>
-
-        <div class="relative">
-          <pre id="rtdbRulesCode" class="p-3.5 rounded-xl bg-slate-900 text-emerald-300 font-mono text-xs overflow-x-auto leading-relaxed">{
-  "rules": {
-    "famous_people": {
-      ".read": true,
-      ".write": true
-    }
-  }
-}</pre>
-          <button id="copyRulesBtn" type="button"
-            class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-semibold transition-colors">
-            Nusxalash
-          </button>
-        </div>
+        <button id="refreshDbBtn" type="button"
+          class="w-full py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 dark:bg-amber-500 text-white dark:text-midnight-950 hover:opacity-90 transition-opacity">
+          Baza bilan qayta sinxronlash
+        </button>
       </div>
     </div>
   </div>
@@ -568,61 +511,10 @@
   <!-- ==================== TOAST CONTAINER ==================== -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
 
-  <!-- ==================== JAVASCRIPT & FIREBASE v11 RTDB ==================== -->
+  <!-- ==================== JAVASCRIPT (CLOUDFLARE D1 API) ==================== -->
   <script type="module">
-    // 1. Firebase v11 Modular SDK Imports
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
-    import {
-      getDatabase,
-      ref,
-      onValue,
-      set,
-      push,
-      runTransaction
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-database.js";
+    let dbOnline = false;
 
-    // 2. Exact Firebase Configuration with Realtime Database URL
-    const firebaseConfig = {
-      apiKey: "AIzaSyC6P4jfLMAF_6przlTitI8rkByDEXRIY9M",
-      authDomain: "qwerty-1dbdb.firebaseapp.com",
-      databaseURL: "https://qwerty-1dbdb-default-rtdb.firebaseio.com/",
-      projectId: "qwerty-1dbdb",
-      storageBucket: "qwerty-1dbdb.firebasestorage.app",
-      messagingSenderId: "897982041742",
-      appId: "1:897982041742:web:c8f0adc65ad3f5a77b03df",
-      measurementId: "G-KK08TT0KGZ"
-    };
-
-    // Initialize Firebase
-    const app = initializeApp(firebaseConfig);
-    let analytics = null;
-    let db = null;
-    let rtdbOnline = false;
-
-    try {
-      analytics = getAnalytics(app);
-      document.getElementById("fbAnalyticsState").textContent = "Faol (G-KK08TT0KGZ)";
-      document.getElementById("fbAnalyticsState").className = "font-semibold text-emerald-500";
-    } catch (err) {
-      document.getElementById("fbAnalyticsState").textContent = "Cheklangan";
-      document.getElementById("fbAnalyticsState").className = "font-semibold text-amber-500";
-    }
-
-    try {
-      db = getDatabase(app);
-    } catch (err) {
-      console.warn("RTDB init xatosi:", err);
-    }
-
-    function safeLogEvent(eventName, params = {}) {
-      if (!analytics) return;
-      try {
-        logEvent(analytics, eventName, params);
-      } catch (e) {}
-    }
-
-    // 3. Category Styles
     const CATEGORY_STYLES = {
       "Fan va texnologiya": {
         gradient: "from-sky-600 via-blue-700 to-indigo-900",
@@ -646,7 +538,6 @@
       }
     };
 
-    // 4. 15 Richly Detailed Default Famous People (Uzbek)
     const DEFAULT_PEOPLE = [
       {
         id: "al-xorazmiy",
@@ -670,9 +561,9 @@
         ],
         likes: 428,
         createdAt: 1700000001,
-        comments: {
-          c1: { author: "Azizbek", text: "Zamonaviy dasturlashning tamal toshini qo'ygan buyuk bobokalonimiz!", timestamp: Date.now() - 86400000 * 2 }
-        }
+        comments: [
+          { author: "Azizbek", text: "Zamonaviy dasturlashning tamal toshini qo'ygan buyuk bobokalonimiz!", timestamp: Date.now() - 86400000 * 2 }
+        ]
       },
       {
         id: "ibn-sino",
@@ -696,9 +587,9 @@
         ],
         likes: 412,
         createdAt: 1700000002,
-        comments: {
-          c1: { author: "Madina", text: "Tibbiyot talabalari uchun haqiqiy ilhom manbai.", timestamp: Date.now() - 86400000 * 3 }
-        }
+        comments: [
+          { author: "Madina", text: "Tibbiyot talabalari uchun haqiqiy ilhom manbai.", timestamp: Date.now() - 86400000 * 3 }
+        ]
       },
       {
         id: "amir-temur",
@@ -722,9 +613,9 @@
         ],
         likes: 456,
         createdAt: 1700000003,
-        comments: {
-          c1: { author: "Jasur", text: "Buyuk sarkarda va adolatli davlat arbobi!", timestamp: Date.now() - 86400000 }
-        }
+        comments: [
+          { author: "Jasur", text: "Buyuk sarkarda va adolatli davlat arbobi!", timestamp: Date.now() - 86400000 }
+        ]
       },
       {
         id: "mirzo-ulugbek",
@@ -748,7 +639,7 @@
         ],
         likes: 374,
         createdAt: 1700000004,
-        comments: {}
+        comments: []
       },
       {
         id: "alisher-navoiy",
@@ -772,9 +663,9 @@
         ],
         likes: 438,
         createdAt: 1700000005,
-        comments: {
-          c1: { author: "Dilnoza", text: "So'z mulkining sultoni! Har bir bayti hikmatga to'la.", timestamp: Date.now() - 86400000 * 4 }
-        }
+        comments: [
+          { author: "Dilnoza", text: "So'z mulkining sultoni! Har bir bayti hikmatga to'la.", timestamp: Date.now() - 86400000 * 4 }
+        ]
       },
       {
         id: "albert-eynshteyn",
@@ -798,7 +689,7 @@
         ],
         likes: 389,
         createdAt: 1700000006,
-        comments: {}
+        comments: []
       },
       {
         id: "nikola-tesla",
@@ -822,7 +713,7 @@
         ],
         likes: 365,
         createdAt: 1700000007,
-        comments: {}
+        comments: []
       },
       {
         id: "leonardo-da-vinchi",
@@ -846,7 +737,7 @@
         ],
         likes: 352,
         createdAt: 1700000008,
-        comments: {}
+        comments: []
       },
       {
         id: "mariya-kyuri",
@@ -870,7 +761,7 @@
         ],
         likes: 294,
         createdAt: 1700000009,
-        comments: {}
+        comments: []
       },
       {
         id: "isaak-nyuton",
@@ -894,7 +785,7 @@
         ],
         likes: 334,
         createdAt: 1700000010,
-        comments: {}
+        comments: []
       },
       {
         id: "stiv-jobs",
@@ -918,7 +809,7 @@
         ],
         likes: 341,
         createdAt: 1700000011,
-        comments: {}
+        comments: []
       },
       {
         id: "ilon-mask",
@@ -942,7 +833,7 @@
         ],
         likes: 318,
         createdAt: 1700000012,
-        comments: {}
+        comments: []
       },
       {
         id: "krishtianu-ronaldu",
@@ -966,9 +857,9 @@
         ],
         likes: 492,
         createdAt: 1700000013,
-        comments: {
-          c1: { author: "Bekzod", text: "Intizom va mehnatsevarlikning eng zo'r namunasi!", timestamp: Date.now() - 86400000 }
-        }
+        comments: [
+          { author: "Bekzod", text: "Intizom va mehnatsevarlikning eng zo'r namunasi!", timestamp: Date.now() - 86400000 }
+        ]
       },
       {
         id: "lionel-messi",
@@ -992,9 +883,9 @@
         ],
         likes: 510,
         createdAt: 1700000014,
-        comments: {
-          c1: { author: "Otabek", text: "Haqiqiy futbol dahosi! 2022-yilgi Jahon chempionati unutilmas bo'ldi.", timestamp: Date.now() - 3600000 * 5 }
-        }
+        comments: [
+          { author: "Otabek", text: "Haqiqiy futbol dahosi! 2022-yilgi Jahon chempionati unutilmas bo'ldi.", timestamp: Date.now() - 3600000 * 5 }
+        ]
       },
       {
         id: "muhammad-ali",
@@ -1018,12 +909,11 @@
         ],
         likes: 398,
         createdAt: 1700000015,
-        comments: {}
+        comments: []
       }
     ];
 
-    // 5. State & LocalStorage Keys
-    const LOCAL_PEOPLE_KEY = "buyuk_shaxslar_rtdb_fallback_v2";
+    const LOCAL_PEOPLE_KEY = "buyuk_shaxslar_d1_fallback_v1";
     const LIKED_KEY = "buyuk_shaxslar_liked_v2";
     const WIKI_IMG_CACHE_KEY = "buyuk_shaxslar_wiki_imgs_v1";
 
@@ -1037,7 +927,6 @@
     let currentModalPersonId = null;
     let uploadedBase64Image = "";
 
-    // Load cached local people initially for instant render
     try {
       const savedLocal = JSON.parse(localStorage.getItem(LOCAL_PEOPLE_KEY) || "null");
       if (savedLocal && typeof savedLocal === "object") {
@@ -1048,6 +937,9 @@
     } catch (e) {}
 
     function normalizePerson(p) {
+      const commentsArr = Array.isArray(p.comments)
+        ? p.comments
+        : Object.values(p.comments || {});
       return {
         id: p.id,
         name: p.name || "Noma'lum",
@@ -1063,7 +955,7 @@
         facts: Array.isArray(p.facts) ? p.facts : (p.fact ? [p.fact] : []),
         likes: typeof p.likes === "number" ? p.likes : 0,
         createdAt: p.createdAt || Date.now(),
-        comments: p.comments || {}
+        comments: commentsArr.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
       };
     }
 
@@ -1077,8 +969,8 @@
 
     function getCommentsArray(person) {
       if (!person.comments) return [];
-      if (Array.isArray(person.comments)) return person.comments;
-      return Object.values(person.comments).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+      const arr = Array.isArray(person.comments) ? person.comments : Object.values(person.comments);
+      return arr.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
     }
 
     function getMonogram(name) {
@@ -1104,7 +996,7 @@
         .replace(/"/g, "&quot;");
     }
 
-    // 6. Reliable Wikipedia REST API Portrait Loader + Cache
+    // Wikipedia REST API Portrait Loader
     function getBestPortraitUrl(person) {
       if (person.imageUrl && person.imageUrl.trim()) return person.imageUrl.trim();
       if (person.wikiTitle && wikiImageCache[person.wikiTitle]) return wikiImageCache[person.wikiTitle];
@@ -1118,15 +1010,12 @@
         if (!res.ok) return "";
         const data = await res.json();
         let src = (data.thumbnail && data.thumbnail.source) || (data.originalimage && data.originalimage.source) || "";
-        // Upgrade small Wikimedia thumbnails cleanly to 500px for crisp portraits
         if (src && src.includes("/thumb/") && /\/\d+px-/.test(src)) {
           src = src.replace(/\/\d+px-/, "/500px-");
         }
         if (src) {
           wikiImageCache[wikiTitle] = src;
-          try {
-            localStorage.setItem(WIKI_IMG_CACHE_KEY, JSON.stringify(wikiImageCache));
-          } catch (e) {}
+          try { localStorage.setItem(WIKI_IMG_CACHE_KEY, JSON.stringify(wikiImageCache)); } catch (e) {}
         }
         return src;
       } catch (err) {
@@ -1142,17 +1031,13 @@
             fetchWikiPortrait(person.wikiTitle).then((url) => {
               if (url) {
                 updatePortraitInDOM(person.id, url);
-                if (currentModalPersonId === person.id) {
-                  setModalPortrait(person, url);
-                }
+                if (currentModalPersonId === person.id) setModalPortrait(person, url);
               }
             })
           );
         }
       });
-      if (tasks.length > 0) {
-        await Promise.allSettled(tasks);
-      }
+      if (tasks.length > 0) await Promise.allSettled(tasks);
     }
 
     function updatePortraitInDOM(personId, url) {
@@ -1167,84 +1052,74 @@
       }
     }
 
-    // 7. Firebase Realtime Database Connection (`famous_people` node)
-    function updateRtdbStatus(online) {
-      rtdbOnline = online;
-      const dot = document.getElementById("fbStatusDot");
-      const text = document.getElementById("fbStatusText");
-      const modalState = document.getElementById("fbRtdbState");
+    // Cloudflare D1 Connection
+    function updateDbStatus(online) {
+      dbOnline = online;
+      const dot = document.getElementById("dbStatusDot");
+      const text = document.getElementById("dbStatusText");
+      const modalState = document.getElementById("dbModalState");
 
       if (online) {
         dot.className = "w-2 h-2 rounded-full bg-emerald-400";
-        text.textContent = "RTDB: Ulangan";
-        modalState.textContent = "Ulangan (Jonli sinxronizatsiya)";
+        text.textContent = "D1: Ulangan";
+        modalState.textContent = "Ulangan (Cloudflare D1)";
         modalState.className = "font-semibold text-emerald-500";
       } else {
         dot.className = "w-2 h-2 rounded-full bg-amber-400";
         text.textContent = "Lokal rejim";
-        modalState.textContent = "Lokal rejim (Rules tekshiring)";
+        modalState.textContent = "Lokal rejim (Offline)";
         modalState.className = "font-semibold text-amber-500";
       }
-      document.getElementById("fbRecordCount").textContent = `${peopleMap.size} ta`;
+      document.getElementById("dbRecordCount").textContent = `${peopleMap.size} ta`;
     }
 
-    function connectRealtimeDatabase() {
-      if (!db) {
-        updateRtdbStatus(false);
-        return;
-      }
+    async function connectD1Database() {
+      try {
+        const res = await fetch("/api/people");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        let data = await res.json();
 
-      const peopleRef = ref(db, "famous_people");
-
-      onValue(
-        peopleRef,
-        async (snapshot) => {
-          updateRtdbStatus(true);
-          const val = snapshot.val();
-
-          if (!val || Object.keys(val).length === 0) {
-            // Auto-seed 15 default famous people into RTDB
-            const seedObj = {};
-            DEFAULT_PEOPLE.forEach((p) => {
-              seedObj[p.id] = p;
-            });
-            try {
-              await set(peopleRef, seedObj);
-              showToast("15 ta buyuk shaxs Realtime Database'ga yuklandi!", "success");
-            } catch (err) {
-              updateRtdbStatus(false);
-            }
-            return;
+        // Agar D1 jadvali bo'sh bo'lsa, 15 ta boshlang'ich shaxsni avtomatik yuklash
+        if (Array.isArray(data) && data.length === 0) {
+          const seedRes = await fetch("/api/seed", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(DEFAULT_PEOPLE)
+          });
+          if (seedRes.ok) {
+            showToast("15 ta buyuk shaxs Cloudflare D1 bazasiga yuklandi!", "success");
+            const reloadRes = await fetch("/api/people");
+            if (reloadRes.ok) data = await reloadRes.json();
           }
+        }
 
-          // Sync live data into peopleMap
+        if (Array.isArray(data) && data.length > 0) {
           const newMap = new Map();
-          Object.entries(val).forEach(([key, item]) => {
-            if (item && item.name) {
-              newMap.set(key, normalizePerson({ ...item, id: key }));
+          data.forEach((item) => {
+            if (item && item.id && item.name) {
+              newMap.set(item.id, normalizePerson(item));
             }
           });
           peopleMap = newMap;
           saveLocalBackup();
-          document.getElementById("fbRecordCount").textContent = `${peopleMap.size} ta`;
-          renderAll();
-          loadAllMissingPortraits();
-
-          // Live update open detail modal if needed
-          if (currentModalPersonId && peopleMap.has(currentModalPersonId)) {
-            const openPerson = peopleMap.get(currentModalPersonId);
-            updateModalLikeButton(openPerson);
-            renderModalComments(openPerson);
-          }
-        },
-        (error) => {
-          console.info("RTDB lokal rejimda ishlamoqda:", error.code || error.message);
-          updateRtdbStatus(false);
         }
-      );
+
+        updateDbStatus(true);
+        renderAll();
+        loadAllMissingPortraits();
+
+        if (currentModalPersonId && peopleMap.has(currentModalPersonId)) {
+          const openPerson = peopleMap.get(currentModalPersonId);
+          updateModalLikeButton(openPerson);
+          renderModalComments(openPerson);
+        }
+      } catch (err) {
+        console.info("D1 API ulanmadi, lokal rejimda ishlamoqda:", err.message);
+        updateDbStatus(false);
+      }
     }
 
-    // 8. Toast Helper
+    // Toast Helper
     function showToast(message, type = "info") {
       const container = document.getElementById("toastContainer");
       const toast = document.createElement("div");
@@ -1263,27 +1138,20 @@
       }, 3200);
     }
 
-    // 9. Rendering Functions
+    // Rendering
     function getFilteredPeople() {
       const q = searchQuery.trim().toLowerCase();
       let list = Array.from(peopleMap.values()).filter((p) => {
         const matchCat = activeCategory === "Barchasi" || p.category === activeCategory;
         if (!matchCat) return false;
         if (!q) return true;
-        const haystack = [
-          p.name, p.country, p.category, p.tagline, p.bio,
-          ...(p.achievements || [])
-        ].join(" ").toLowerCase();
+        const haystack = [p.name, p.country, p.category, p.tagline, p.bio, ...(p.achievements || [])].join(" ").toLowerCase();
         return haystack.includes(q);
       });
 
-      if (sortBy === "popular") {
-        list.sort((a, b) => (b.likes || 0) - (a.likes || 0));
-      } else if (sortBy === "name") {
-        list.sort((a, b) => a.name.localeCompare(b.name, "uz"));
-      } else if (sortBy === "newest") {
-        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      }
+      if (sortBy === "popular") list.sort((a, b) => (b.likes || 0) - (a.likes || 0));
+      else if (sortBy === "name") list.sort((a, b) => a.name.localeCompare(b.name, "uz"));
+      else if (sortBy === "newest") list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
       return list;
     }
 
@@ -1318,12 +1186,8 @@
 
         return `
           <article class="person-card group bg-white dark:bg-midnight-900 border border-slate-200/90 dark:border-slate-800/90 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-slate-300/40 dark:hover:shadow-black/50 hover:border-amber-500/40 flex flex-col">
-            <!-- Tall Portrait Header -->
             <div class="relative h-64 sm:h-72 bg-gradient-to-br ${style.gradient} overflow-hidden cursor-pointer" data-open-id="${person.id}">
-              <!-- Skeleton Shimmer -->
               <div data-skel-id="${person.id}" class="${imgUrl ? "hidden" : ""} absolute inset-0 skeleton-shimmer"></div>
-
-              <!-- Real Portrait Image -->
               <img
                 data-portrait-id="${person.id}"
                 src="${escapeHtml(imgUrl)}"
@@ -1333,16 +1197,10 @@
                 onload="this.classList.remove('hidden'); this.previousElementSibling.classList.add('hidden');"
                 onerror="this.classList.add('hidden'); this.previousElementSibling.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
               />
-
-              <!-- Refined Monogram Fallback -->
               <div class="hidden absolute inset-0 items-center justify-center bg-gradient-to-br ${style.gradient}">
                 <span class="font-serif text-5xl font-bold text-white/85 drop-shadow-md">${monogram}</span>
               </div>
-
-              <!-- Bottom Gradient Overlay -->
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent pointer-events-none"></div>
-
-              <!-- Top Badges -->
               <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
                 <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/45 backdrop-blur-md text-white border border-white/15">
                   ${escapeHtml(person.category)}
@@ -1351,8 +1209,6 @@
                   ${escapeHtml(person.years)}
                 </span>
               </div>
-
-              <!-- Name & Country over Bottom Overlay -->
               <div class="absolute bottom-3.5 left-4 right-4 text-white">
                 <h3 class="font-serif text-xl sm:text-2xl font-bold leading-tight drop-shadow-sm group-hover:text-amber-300 transition-colors">
                   ${escapeHtml(person.name)}
@@ -1364,16 +1220,13 @@
               </div>
             </div>
 
-            <!-- Card Body -->
             <div class="p-5 flex-1 flex flex-col">
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 line-clamp-2 flex-1 leading-relaxed">
                 ${escapeHtml(person.tagline)}
               </p>
 
-              <!-- Card Footer -->
               <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                  <!-- Like Button -->
                   <button type="button" data-like-id="${person.id}"
                     class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all active:scale-95 ${
                       isLiked
@@ -1386,7 +1239,6 @@
                     <span>${person.likes || 0}</span>
                   </button>
 
-                  <!-- Comment Count -->
                   <button type="button" data-open-id="${person.id}"
                     class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-midnight-800 text-slate-500 dark:text-slate-400 hover:text-amber-500 transition-colors">
                     <span>💬</span>
@@ -1413,7 +1265,7 @@
       renderGrid();
     }
 
-    // 10. Detail Modal Logic
+    // Detail Modal
     function setModalPortrait(person, url) {
       const img = document.getElementById("modalPortraitImg");
       const skel = document.getElementById("modalImgSkeleton");
@@ -1463,7 +1315,6 @@
 
       setModalPortrait(person, getBestPortraitUrl(person));
 
-      // Achievements
       document.getElementById("modalAchievements").innerHTML = (person.achievements || []).map(item => `
         <li class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-midnight-800/70 border border-slate-200/70 dark:border-slate-700/50 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
           <span class="text-emerald-500 font-bold mt-0.5">✓</span>
@@ -1471,7 +1322,6 @@
         </li>
       `).join("");
 
-      // Fun Facts
       const facts = person.facts && person.facts.length > 0 ? person.facts : ["Ushbu buyuk shaxs jahon tarixida o'chmas iz qoldirgan."];
       document.getElementById("modalFacts").innerHTML = facts.map(f => `
         <li class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-midnight-800/70 border border-slate-200/70 dark:border-slate-700/50 flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
@@ -1485,8 +1335,6 @@
 
       document.getElementById("detailModal").classList.remove("hidden");
       document.body.style.overflow = "hidden";
-
-      safeLogEvent("view_person", { person_id: person.id, person_name: person.name, category: person.category });
     }
 
     function updateModalLikeButton(person) {
@@ -1527,7 +1375,7 @@
       currentModalPersonId = null;
     }
 
-    // 11. Real-Time Like Toggle (`runTransaction`)
+    // Like Toggle (D1 API)
     async function toggleLike(personId) {
       const person = peopleMap.get(personId);
       if (!person) return;
@@ -1547,21 +1395,27 @@
       renderAll();
       if (currentModalPersonId === personId) updateModalLikeButton(person);
 
-      safeLogEvent("like_person", { person_id: person.id, action: delta > 0 ? "like" : "unlike" });
-
-      if (db && rtdbOnline) {
+      if (dbOnline) {
         try {
-          const likesRef = ref(db, `famous_people/${personId}/likes`);
-          await runTransaction(likesRef, (currentLikes) => {
-            return Math.max(0, (currentLikes || 0) + delta);
+          const res = await fetch(`/api/people/${encodeURIComponent(personId)}/like`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ delta })
           });
+          if (res.ok) {
+            const data = await res.json();
+            person.likes = data.likes;
+            saveLocalBackup();
+            renderAll();
+            if (currentModalPersonId === personId) updateModalLikeButton(person);
+          }
         } catch (err) {
-          updateRtdbStatus(false);
+          updateDbStatus(false);
         }
       }
     }
 
-    // 12. Image Compression via Offscreen Canvas (max 400px, JPEG 0.75)
+    // Image Compression
     function compressImageFile(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1580,8 +1434,7 @@
             const canvas = document.createElement("canvas");
             canvas.width = width;
             canvas.height = height;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, width, height);
+            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
             resolve(canvas.toDataURL("image/jpeg", 0.75));
           };
           img.onerror = reject;
@@ -1606,7 +1459,7 @@
       }
     }
 
-    // 13. Event Listeners
+    // Event Listeners
     document.getElementById("peopleGrid").addEventListener("click", (e) => {
       const likeBtn = e.target.closest("[data-like-id]");
       if (likeBtn) {
@@ -1615,9 +1468,7 @@
         return;
       }
       const openEl = e.target.closest("[data-open-id]");
-      if (openEl) {
-        openDetailModal(openEl.getAttribute("data-open-id"));
-      }
+      if (openEl) openDetailModal(openEl.getAttribute("data-open-id"));
     });
 
     document.getElementById("closeDetailModalBtn").addEventListener("click", closeDetailModal);
@@ -1628,7 +1479,7 @@
       if (currentModalPersonId) toggleLike(currentModalPersonId);
     });
 
-    // Real-Time Comments (`push`)
+    // Add Comment (D1 API)
     document.getElementById("commentForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentModalPersonId) return;
@@ -1641,36 +1492,41 @@
       const text = textInput.value.trim();
       if (!author || !text) return;
 
-      const commentObj = { author, text, timestamp: Date.now() };
       authorInput.value = "";
       textInput.value = "";
 
-      safeLogEvent("add_comment", { person_id: person.id });
-
-      if (db && rtdbOnline) {
+      if (dbOnline) {
         try {
-          await push(ref(db, `famous_people/${person.id}/comments`), commentObj);
-          showToast("Fikringiz jonli bazaga qo'shildi!", "success");
-          return;
+          const res = await fetch(`/api/people/${encodeURIComponent(person.id)}/comments`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ author, text })
+          });
+          if (res.ok) {
+            const savedComment = await res.json();
+            person.comments.unshift(savedComment);
+            saveLocalBackup();
+            renderModalComments(person);
+            renderStats();
+            showToast("Fikringiz D1 bazasiga qo'shildi!", "success");
+            return;
+          }
         } catch (err) {
-          updateRtdbStatus(false);
+          updateDbStatus(false);
         }
       }
 
-      // Local fallback
-      if (!person.comments || Array.isArray(person.comments)) person.comments = {};
-      person.comments[`local_${Date.now()}`] = commentObj;
+      person.comments.unshift({ author, text, timestamp: Date.now() });
       saveLocalBackup();
       renderModalComments(person);
       renderStats();
       showToast("Fikringiz lokal xotiraga saqlandi!", "warning");
     });
 
-    // Sync Header Search & Main Search
+    // Search
     const searchInput = document.getElementById("searchInput");
     const headerSearchInput = document.getElementById("headerSearchInput");
     const clearSearchBtn = document.getElementById("clearSearchBtn");
-    let searchTimer = null;
 
     function handleSearchChange(val) {
       searchQuery = val;
@@ -1679,13 +1535,6 @@
       clearSearchBtn.classList.toggle("hidden", !searchQuery);
       clearSearchBtn.classList.toggle("flex", Boolean(searchQuery));
       renderGrid();
-
-      clearTimeout(searchTimer);
-      if (searchQuery.trim().length > 2) {
-        searchTimer = setTimeout(() => {
-          safeLogEvent("search_person", { search_term: searchQuery.trim() });
-        }, 700);
-      }
     }
 
     searchInput.addEventListener("input", (e) => handleSearchChange(e.target.value));
@@ -1707,9 +1556,7 @@
           ? "cat-pill active shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-900 text-white dark:bg-amber-500 dark:text-midnight-950 shadow-sm"
           : "cat-pill shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-midnight-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50";
       });
-
       renderGrid();
-      safeLogEvent("filter_category", { category: activeCategory });
     });
 
     document.getElementById("sortSelect").addEventListener("change", (e) => {
@@ -1722,23 +1569,15 @@
       document.querySelector('.cat-pill[data-cat="Barchasi"]').click();
     });
 
-    // Add New Person Modal + Photo Handlers
+    // Add Person Modal
     const addModal = document.getElementById("addModal");
-    function openAddModal() {
-      addModal.classList.remove("hidden");
-      document.body.style.overflow = "hidden";
-    }
-    function closeAddModal() {
-      addModal.classList.add("hidden");
-      document.body.style.overflow = "";
-    }
+    const openAddModal = () => { addModal.classList.remove("hidden"); document.body.style.overflow = "hidden"; };
+    const closeAddModal = () => { addModal.classList.add("hidden"); document.body.style.overflow = ""; };
 
     document.getElementById("openAddModalBtn").addEventListener("click", openAddModal);
     document.getElementById("closeAddModalBtn").addEventListener("click", closeAddModal);
     document.getElementById("cancelAddModalBtn").addEventListener("click", closeAddModal);
-    addModal.addEventListener("click", (e) => {
-      if (e.target.id === "addModal") closeAddModal();
-    });
+    addModal.addEventListener("click", (e) => { if (e.target.id === "addModal") closeAddModal(); });
 
     document.getElementById("newImageUrl").addEventListener("input", (e) => {
       const url = e.target.value.trim();
@@ -1764,6 +1603,7 @@
       }
     });
 
+    // Add New Person (D1 API)
     document.getElementById("addPersonForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("newName").value.trim();
@@ -1787,9 +1627,7 @@
         achievements: [achievement],
         quote,
         facts: ["Foydalanuvchilar tomonidan ensiklopediyaga qo'shilgan mashhur shaxs."],
-        likes: 1,
-        createdAt: Date.now(),
-        comments: {}
+        likes: 1
       };
 
       e.target.reset();
@@ -1797,81 +1635,67 @@
       updateNewPhotoPreview("");
       closeAddModal();
 
-      safeLogEvent("add_person", { person_name: name, category });
-
-      if (db && rtdbOnline) {
+      if (dbOnline) {
         try {
-          await push(ref(db, "famous_people"), newPersonData);
-          showToast(`${name} Realtime Database'ga qo'shildi!`, "success");
-          return;
+          const res = await fetch("/api/people", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(newPersonData)
+          });
+          if (res.ok) {
+            const created = await res.json();
+            peopleMap.set(created.id, normalizePerson(created));
+            saveLocalBackup();
+            renderAll();
+            document.getElementById("dbRecordCount").textContent = `${peopleMap.size} ta`;
+            showToast(`${name} Cloudflare D1 bazasiga qo'shildi!`, "success");
+            return;
+          }
         } catch (err) {
-          updateRtdbStatus(false);
+          updateDbStatus(false);
         }
       }
 
-      // Local fallback
       const localId = `local_${Date.now().toString(36)}`;
-      peopleMap.set(localId, normalizePerson({ id: localId, ...newPersonData }));
+      peopleMap.set(localId, normalizePerson({ id: localId, ...newPersonData, createdAt: Date.now(), comments: [] }));
       saveLocalBackup();
       renderAll();
-      showToast(`${name} lokal xotiraga qo'shildi (RTDB Rules tekshiring).`, "warning");
+      showToast(`${name} lokal xotiraga qo'shildi.`, "warning");
     });
 
-    // Firebase RTDB Status Modal & Copy Rules
-    const fbInfoModal = document.getElementById("fbInfoModal");
-    document.getElementById("fbStatusBtn").addEventListener("click", () => {
-      fbInfoModal.classList.remove("hidden");
-    });
-    document.getElementById("closeFbModalBtn").addEventListener("click", () => {
-      fbInfoModal.classList.add("hidden");
-    });
-    fbInfoModal.addEventListener("click", (e) => {
-      if (e.target.id === "fbInfoModal") fbInfoModal.classList.add("hidden");
-    });
-
-    document.getElementById("copyRulesBtn").addEventListener("click", () => {
-      const text = document.getElementById("rtdbRulesCode").textContent;
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand("copy");
-        showToast("RTDB qoidalari nusxalandi!", "success");
-      } catch (e) {
-        showToast("Nusxalashda xatolik yuz berdi.", "warning");
-      }
-      textarea.remove();
+    // D1 Status Modal
+    const dbInfoModal = document.getElementById("dbInfoModal");
+    document.getElementById("dbStatusBtn").addEventListener("click", () => dbInfoModal.classList.remove("hidden"));
+    document.getElementById("closeDbModalBtn").addEventListener("click", () => dbInfoModal.classList.add("hidden"));
+    dbInfoModal.addEventListener("click", (e) => { if (e.target.id === "dbInfoModal") dbInfoModal.classList.add("hidden"); });
+    document.getElementById("refreshDbBtn").addEventListener("click", async () => {
+      dbInfoModal.classList.add("hidden");
+      await connectD1Database();
+      if (dbOnline) showToast("Ma'lumotlar D1 bazasidan yangilandi!", "success");
     });
 
     // Dark / Light Mode Toggle
     const htmlEl = document.documentElement;
-    if (localStorage.getItem("buyuk_shaxslar_theme") === "light") {
-      htmlEl.classList.remove("dark");
-    } else {
-      htmlEl.classList.add("dark");
-    }
+    if (localStorage.getItem("buyuk_shaxslar_theme") === "light") htmlEl.classList.remove("dark");
+    else htmlEl.classList.add("dark");
 
     document.getElementById("themeToggleBtn").addEventListener("click", () => {
       const isDark = htmlEl.classList.toggle("dark");
       localStorage.setItem("buyuk_shaxslar_theme", isDark ? "dark" : "light");
     });
 
-    // ESC closes modals
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeDetailModal();
         closeAddModal();
-        fbInfoModal.classList.add("hidden");
+        dbInfoModal.classList.add("hidden");
       }
     });
 
-    // Initial Render, Portrait Fetching & Realtime Database Connection
+    // Initial Render & D1 Sync
     renderAll();
     loadAllMissingPortraits();
-    connectRealtimeDatabase();
+    connectD1Database();
   </script>
 </body>
 </html>
