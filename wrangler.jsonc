@@ -1,0 +1,16 @@
+{
+  "name": "buyukshaxslar",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-12",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "buyukshaxslar",
+      "database_id": "f99c85cd-15df-4ade-8212-db08ed8b9e15"
+    }
+  ]
+}
