@@ -4,7 +4,6 @@ export default {
     const { pathname } = url;
     const method = request.method;
 
-    // API so'rovlari uchun umumiy JSON javob yordamchisi
     const json = (data, status = 200) =>
       new Response(JSON.stringify(data), {
         status,
@@ -16,7 +15,6 @@ export default {
         }
       });
 
-    // CORS preflight so'rovi
     if (method === "OPTIONS" && pathname.startsWith("/api/")) {
       return json({}, 204);
     }
@@ -32,7 +30,6 @@ export default {
           "SELECT * FROM comments ORDER BY timestamp DESC"
         ).all();
 
-        // Fikrlarni person_id bo'yicha guruhlash
         const commentsByPerson = {};
         for (const c of commentRows) {
           if (!commentsByPerson[c.person_id]) {
@@ -46,7 +43,6 @@ export default {
           });
         }
 
-        // JSON matn ko'rinishidagi massivlarni qayta tiklash
         const people = peopleRows.map((p) => ({
           ...p,
           achievements: safeJsonParse(p.achievements, []),
@@ -57,7 +53,7 @@ export default {
         return json(people);
       }
 
-      // 2. Baza bo'sh bo'lganda boshlang'ich 15 ta shaxsni bir martada yuklash (Seed)
+      // 2. Boshlang'ich 15 ta shaxsni yuklash (Seed)
       if (pathname === "/api/seed" && method === "POST") {
         const { count } = await env.DB.prepare(
           "SELECT COUNT(*) AS count FROM shaxslar"
@@ -97,7 +93,6 @@ export default {
             )
           );
 
-          // Boshlang'ich fikrlarni ham qo'shish
           const commentsList = Array.isArray(p.comments)
             ? p.comments
             : Object.values(p.comments || {});
@@ -129,4 +124,106 @@ export default {
           `${slugify(body.name)}-${Date.now().toString(36)}`;
         const createdAt = Date.now();
 
-        await
+        await env.DB.prepare(
+          `INSERT INTO shaxslar
+          (id, name, wikiTitle, imageUrl, years, country, category, tagline, bio, achievements, quote, facts, likes, createdAt)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        )
+          .bind(
+            id,
+            body.name.trim(),
+            body.wikiTitle || "",
+            body.imageUrl || "",
+            body.years.trim(),
+            body.country.trim(),
+            body.category || "Fan va texnologiya",
+            (body.tagline || "").trim(),
+            body.bio.trim(),
+            JSON.stringify(body.achievements || []),
+            (body.quote || "").trim(),
+            JSON.stringify(body.facts || []),
+            typeof body.likes === "number" ? body.likes : 1,
+            createdAt
+          )
+          .run();
+
+        return json({ id, ...body, createdAt, comments: [] }, 201);
+      }
+
+      // 4. Like bosish / bekor qilish
+      const likeMatch = pathname.match(/^\/api\/people\/([^/]+)\/like$/);
+      if (likeMatch && method === "POST") {
+        const personId = decodeURIComponent(likeMatch[1]);
+        const { delta } = await request.json();
+        const step = delta === -1 ? -1 : 1;
+
+        await env.DB.prepare(
+          "UPDATE shaxslar SET likes = MAX(0, likes + ?) WHERE id = ?"
+        )
+          .bind(step, personId)
+          .run();
+
+        const updated = await env.DB.prepare(
+          "SELECT likes FROM shaxslar WHERE id = ?"
+        )
+          .bind(personId)
+          .first();
+
+        if (!updated) {
+          return json({ error: "Shaxs topilmadi" }, 404);
+        }
+
+        return json({ id: personId, likes: updated.likes });
+      }
+
+      // 5. Fikr (comment) qo'shish
+      const commentMatch = pathname.match(/^\/api\/people\/([^/]+)\/comments$/);
+      if (commentMatch && method === "POST") {
+        const personId = decodeURIComponent(commentMatch[1]);
+        const { author, text } = await request.json();
+
+        if (!author?.trim() || !text?.trim()) {
+          return json({ error: "Ism va fikr matni kiritilishi shart" }, 400);
+        }
+
+        const timestamp = Date.now();
+        const result = await env.DB.prepare(
+          "INSERT INTO comments (person_id, author, text, timestamp) VALUES (?, ?, ?, ?)"
+        )
+          .bind(personId, author.trim(), text.trim(), timestamp)
+          .run();
+
+        return json(
+          {
+            id: result.meta?.last_row_id || Date.now(),
+            person_id: personId,
+            author: author.trim(),
+            text: text.trim(),
+            timestamp
+          },
+          201
+        );
+      }
+
+      return env.ASSETS.fetch(request);
+    } catch (err) {
+      return json({ error: "Server xatosi", details: err.message }, 500);
+    }
+  }
+};
+
+function safeJsonParse(str, fallback) {
+  try {
+    return JSON.parse(str);
+  } catch {
+    return fallback;
+  }
+}
+
+function slugify(text) {
+  return String(text || "shaxs")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 32) || "shaxs";
+}
